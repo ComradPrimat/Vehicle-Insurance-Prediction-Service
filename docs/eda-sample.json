@@ -1,0 +1,86 @@
+{
+  "scope": "First 100000 train rows only; EDA, not validation",
+  "rows": 100000,
+  "columns": [
+    "id",
+    "Gender",
+    "Age",
+    "Driving_License",
+    "Region_Code",
+    "Previously_Insured",
+    "Vehicle_Age",
+    "Vehicle_Damage",
+    "Annual_Premium",
+    "Policy_Sales_Channel",
+    "Vintage",
+    "Response"
+  ],
+  "missing": {
+    "id": 0,
+    "Gender": 0,
+    "Age": 0,
+    "Driving_License": 0,
+    "Region_Code": 0,
+    "Previously_Insured": 0,
+    "Vehicle_Age": 0,
+    "Vehicle_Damage": 0,
+    "Annual_Premium": 0,
+    "Policy_Sales_Channel": 0,
+    "Vintage": 0,
+    "Response": 0
+  },
+  "positive_rate": 0.1215,
+  "ranges": {
+    "id": {
+      "min": 0.0,
+      "max": 99999.0
+    },
+    "Age": {
+      "min": 20.0,
+      "max": 83.0
+    },
+    "Driving_License": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "Region_Code": {
+      "min": 0.0,
+      "max": 52.0
+    },
+    "Previously_Insured": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "Annual_Premium": {
+      "min": 2630.0,
+      "max": 356577.0
+    },
+    "Policy_Sales_Channel": {
+      "min": 1.0,
+      "max": 163.0
+    },
+    "Vintage": {
+      "min": 10.0,
+      "max": 299.0
+    },
+    "Response": {
+      "min": 0.0,
+      "max": 1.0
+    }
+  },
+  "categories": {
+    "Gender": [
+      "Female",
+      "Male"
+    ],
+    "Vehicle_Age": [
+      "1-2 Year",
+      "< 1 Year",
+      "> 2 Years"
+    ],
+    "Vehicle_Damage": [
+      "No",
+      "Yes"
+    ]
+  }
+}

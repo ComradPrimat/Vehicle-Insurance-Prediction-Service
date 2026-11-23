@@ -1,13 +1,15 @@
 [project]
 name = "vehicle-insurance-prediction-service"
 version = "0.1.0"
-description = "Add your description here"
+description = "CatBoost insurance cross-sell prediction API and web application"
 readme = "README.md"
 authors = [
     { name = "ComradPrimat", email = "eiturygin@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.165.0",
+    "uvicorn>=0.54.0",
     "catboost>=1.2.10",
     "jupyterlab>=4.6.6",
     "lightgbm>=4.7.0",
@@ -27,3 +29,9 @@ vehicle-insurance-prediction-service = "vehicle_insurance_prediction_service:mai
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]
 build-backend = "uv_build"
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2.0", "httpx>=0.28.1", "playwright>=1.65.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
