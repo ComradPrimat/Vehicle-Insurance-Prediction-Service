@@ -12,7 +12,9 @@
 
 ## Адреса
 - Форма: http://10.248.16.58:8007/
-- Swagger: http://10.248.16.58:8007/docs
+- Swagger UI: http://10.248.16.58:8007/docs (тёмная тема, кнопка «Try it out» работает)
+- ReDoc: http://10.248.16.58:8007/redoc
+- OpenAPI JSON: http://10.248.16.58:8007/openapi.json
 - Health: http://10.248.16.58:8007/api/health → `{"status":"ready"}`
 - Метрики модели: http://10.248.16.58:8007/api/model
 
@@ -47,6 +49,11 @@ uv run python -m vehicle_insurance_prediction_service.train \
 ```
 
 затем `docker compose restart web`. Каталог `artifacts` примонтирован, пересборка образа не нужна.
+
+## API-документация
+OpenAPI 3.1 генерируется FastAPI: заголовок, описание, теги `inference` / `service`,
+описания каждого поля `Customer`, примеры запроса и ответа, модели ошибок 422/503.
+`model_version` в ответе читается из `artifacts/metrics.json` (сейчас `v1.0.0`).
 
 ## Управление
 ```bash
