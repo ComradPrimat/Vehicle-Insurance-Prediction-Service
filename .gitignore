@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local datasets, trained artifacts and runtime
+data/
+artifacts/
+runtime/
+*.csv

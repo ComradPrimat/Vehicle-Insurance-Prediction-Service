@@ -1,7 +1,7 @@
 [project]
 name = "vehicle-insurance-prediction-service"
 version = "0.1.0"
-description = "Add your description here"
+description = "CatBoost insurance cross-sell prediction API and web application"
 readme = "README.md"
 authors = [
     { name = "ComradPrimat", email = "eiturygin@gmail.com" }
@@ -34,6 +34,10 @@ dev = [
     "mlflow>=3.18.1",
     "optuna>=5.1.0",
     "pytest>=9.2.0",
+    "httpx>=0.28.1",
+    "playwright>=1.65.2",
     "seaborn>=0.13.2",
     "xgboost>=3.4.1",
 ]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
