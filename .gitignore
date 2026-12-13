@@ -142,7 +142,6 @@ celerybeat.pid
 mnesia/
 rabbitmq/
 rabbitmq-data/
-data/*
 # ActiveMQ
 activemq-data/
 
@@ -220,7 +219,6 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Local datasets, trained artifacts and runtime
-data/
 artifacts/
 runtime/
 *.csv
