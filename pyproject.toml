@@ -9,15 +9,17 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "catboost>=1.2.10",
-    "jupyterlab>=4.6.6",
+    "flaml>=2.8.0",
     "lightgbm>=4.7.0",
     "matplotlib>=3.11.2",
     "mlflow>=3.18.0",
     "numpy>=2.5.4",
     "optuna>=5.0.0",
     "pandas>=3.1.1",
+    "pydantic>=2.14.3",
     "scikit-learn>=1.9.1",
     "seaborn>=0.13.2",
+    "uvicorn>=0.54.0",
     "xgboost>=3.4.1",
 ]
 
@@ -27,3 +29,10 @@ vehicle-insurance-prediction-service = "vehicle_insurance_prediction_service:mai
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.7",
+    "pytest>=9.2.0",
+]
