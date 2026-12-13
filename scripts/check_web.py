@@ -1,7 +1,9 @@
 """Run against the running service; requires dev extras and Chromium/Brave."""
 import os
 from pathlib import Path
+
 from playwright.sync_api import sync_playwright
+
 url=os.environ.get('BASE_URL','http://127.0.0.1:8007')
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('BROWSER_PATH','/usr/bin/brave-browser'),headless=True,args=['--no-sandbox'])

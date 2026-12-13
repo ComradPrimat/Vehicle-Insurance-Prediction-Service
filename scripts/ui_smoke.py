@@ -1,6 +1,7 @@
 """Manual UI smoke test against a running instance. Requires playwright + chromium."""
 import os
 from pathlib import Path
+
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("BASE_URL", "http://10.248.16.58:8007")

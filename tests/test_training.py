@@ -1,9 +1,11 @@
 import json
 import subprocess
 import sys
+
 import numpy as np
 import pandas as pd
 from test_api import CUSTOMER
+
 
 def test_training_submission(tmp_path):
     rng=np.random.default_rng(42)

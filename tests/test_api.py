@@ -1,10 +1,12 @@
 import numpy as np
 import pandas as pd
 import pytest
-from fastapi.testclient import TestClient
 from catboost import CatBoostClassifier
-from vehicle_insurance_prediction_service.features import prepare
+from fastapi.testclient import TestClient
+
 from vehicle_insurance_prediction_service.app import app
+from vehicle_insurance_prediction_service.features import prepare
+
 CUSTOMER = dict(Gender='Male',Age=44,Driving_License=1,Region_Code=28,Previously_Insured=0,Vehicle_Age='1-2 Year',Vehicle_Damage='Yes',Annual_Premium=40454,Policy_Sales_Channel=26,Vintage=217)
 def test_missing_model(monkeypatch,tmp_path):
     monkeypatch.setenv('MODEL_PATH',str(tmp_path/'missing.cbm'))

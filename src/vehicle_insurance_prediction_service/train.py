@@ -2,11 +2,14 @@
 import argparse
 import json
 from pathlib import Path
+
 import pandas as pd
 from catboost import CatBoostClassifier
+from sklearn.metrics import average_precision_score, log_loss, roc_auc_score
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import roc_auc_score, average_precision_score, log_loss
-from .features import FEATURES, CATEGORICAL, prepare
+
+from .features import CATEGORICAL, FEATURES, prepare
+
 
 def main():
     p = argparse.ArgumentParser()
