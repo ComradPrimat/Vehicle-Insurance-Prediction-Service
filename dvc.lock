@@ -1,0 +1,31 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: "uv run python scripts/prepare_dataset.py --input data/raw/train.csv --output-dir
+      data/processed --test_size 1000000\n"
+    deps:
+    - path: data/raw/train.csv
+      hash: md5
+      md5: 2b98731c7b38f8301c655ed1e5c629f5
+      size: 662779095
+    - path: scripts/prepare_dataset.py
+      hash: md5
+      md5: c4731261dac73a7e863b7f55cc30d48f
+      size: 1049
+    - path: src/vehicle_insurance_prediction_service/ml/data.py
+      hash: md5
+      md5: 6d311150d7685e216bb762aeaadb9a94
+      size: 2024
+    - path: uv.lock
+      hash: md5
+      md5: 563a0120b8e1bf298d3b3a2258bdbafd
+      size: 920316
+    outs:
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: 3882611baae9c566c8a65bca2cd68e0e
+      size: 8800174
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: 59f9c74fbc190e1022f01f3bc25fa2da
+      size: 92015078

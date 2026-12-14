@@ -1,0 +1,17 @@
+stages:
+  prepare:
+    cmd: >
+      uv run python scripts/prepare_dataset.py
+      --input data/raw/train.csv
+      --output-dir data/processed
+      --test_size 1000000
+
+    deps:
+      - scripts/prepare_dataset.py
+      - src/vehicle_insurance_prediction_service/ml/data.py
+      - data/raw/train.csv
+      - uv.lock
+
+    outs:
+      - data/processed/train.parquet
+      - data/processed/test.parquet
