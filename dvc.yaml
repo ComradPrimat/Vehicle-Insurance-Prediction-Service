@@ -1,5 +1,5 @@
 stages:
-  prepare:
+  train_test_split:
     cmd: >
       uv run python scripts/prepare_dataset.py
       --input data/raw/train.csv
@@ -15,3 +15,21 @@ stages:
     outs:
       - data/processed/train.parquet
       - data/processed/test.parquet
+
+  kfold:
+    cmd: >
+      uv run python scripts/prepare_folds.py
+      --input data/processed/train.parquet
+      --output-dir data/processed
+      --target Response
+      --n-splits 5
+      --seed 42
+
+    deps:
+      - scripts/prepare_folds.py
+      - src/vehicle_insurance_prediction_service/ml/data.py
+      - data/processed/train.parquet
+      - uv.lock
+
+    outs:
+      - data/processed/folds.parquet

@@ -1,6 +1,8 @@
 """Утилиты для работы с данными
 """
 import pandas as pd
+import numpy as np
+from sklearn.model_selection import StratifiedKFold
 
 
 def split_test_tail(
@@ -71,3 +73,33 @@ def cast(df: pd.DataFrame) -> pd.DataFrame:
     df["Response"] = df["Response"].astype("bool")
 
     return df
+
+
+def make_fold_manifest(
+    df: pd.DataFrame,
+    target: str,
+    n_splits: int,
+    seed: int,
+) -> pd.DataFrame:
+    """Создаёт манифест разбиения датасета для кросс-валидации."""
+
+    cv = StratifiedKFold(
+        n_splits=n_splits,
+        shuffle=True,
+        random_state=seed,
+    )
+
+    folds = np.full(len(df), -1, dtype=np.int8)
+
+    for fold, (_, val_indices) in enumerate(
+        cv.split(df, df[target])
+    ):
+        folds[val_indices] = fold
+
+    if np.any(folds == -1):
+        raise RuntimeError("Some observations were not assigned to a fold")
+
+    return pd.DataFrame({
+        "id": df["id"].to_numpy(),
+        "fold": folds,
+    })
