@@ -64,7 +64,7 @@ def cast(df: pd.DataFrame) -> pd.DataFrame:
     # Канал продаж
     df["Policy_Sales_Channel"] = df["Policy_Sales_Channel"].astype("int16").astype("category")
 
-    # Степень древности автомобиля
+    # Продолжительность взаимодействия со страховой компанией (дни)
     df["Vintage"] = df["Vintage"].astype("int16")
 
     # Целевая переменная - гарантия страховки
