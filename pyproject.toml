@@ -39,6 +39,7 @@ dev = [
     "seaborn>=0.13.2",
     "xgboost>=3.4.1",
     "dvc>=3.67.1",
+    "pandas-stubs>=3.1.2.261202",
 ]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
