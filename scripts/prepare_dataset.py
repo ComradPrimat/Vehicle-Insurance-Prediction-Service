@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from vehicle_insurance_prediction_service.ml.data import split_test_tail, cast
+from vehicle_insurance_prediction_service.ml.data import split_test_tail, cast, clean
 
 
 def main():
@@ -18,7 +18,7 @@ def main():
     args = parser.parse_args()
 
     df = pd.read_csv(args.input)
-
+    df = clean(df)
     df = cast(df)
 
     train, test = split_test_tail(df, args.test_size)

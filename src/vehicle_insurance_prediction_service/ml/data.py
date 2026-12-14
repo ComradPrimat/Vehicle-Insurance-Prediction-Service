@@ -7,6 +7,8 @@ def split_test_tail(
     df: pd.DataFrame,
     test_size: int
 )-> tuple[pd.DataFrame, pd.DataFrame]:
+    """Разбиение датасета на train/test
+    """
     if test_size <= 0:
         raise ValueError("Size of test part must be > 0")
     if len(df) <= test_size:
@@ -15,6 +17,13 @@ def split_test_tail(
     test = df.iloc[-test_size:]
 
     return train, test
+
+
+def clean(df: pd.DataFrame) -> pd.DataFrame:
+    """Исправляет известные аномалии в данных
+    """
+    df["Regon_Code"] = df["Region_Code"].replace({39.2: 39})
+    return df
 
 
 def cast(df: pd.DataFrame) -> pd.DataFrame:
@@ -33,7 +42,7 @@ def cast(df: pd.DataFrame) -> pd.DataFrame:
     df["Driving_License"] = df["Driving_License"].astype("bool")
 
     # Код региона
-    df["Region_Code"] = df["Region_Code"].astype("float32").astype("category")
+    df["Region_Code"] = df["Region_Code"].astype("int8").astype("category")
 
     # Наличие страховки
     df["Previously_Insured"] = df["Previously_Insured"].astype("bool")
