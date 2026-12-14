@@ -14,8 +14,8 @@ stages:
       size: 1074
     - path: src/vehicle_insurance_prediction_service/ml/data.py
       hash: md5
-      md5: b4a1537a29dee9f7df059414e8c2ed00
-      size: 2298
+      md5: 14c2288908597f85fd313c5a19ac87d1
+      size: 2299
     - path: uv.lock
       hash: md5
       md5: 563a0120b8e1bf298d3b3a2258bdbafd
@@ -23,9 +23,9 @@ stages:
     outs:
     - path: data/processed/test.parquet
       hash: md5
-      md5: e497d0200e233311fc193f7b66334ba7
-      size: 9457962
+      md5: 90c63a5c2e9d77749aa823ba66a8544f
+      size: 8800149
     - path: data/processed/train.parquet
       hash: md5
-      md5: 68c6ea7183f004cc23bebaed965305c9
-      size: 98961000
+      md5: b28a22906203faaac4229a88310c2645
+      size: 92014637

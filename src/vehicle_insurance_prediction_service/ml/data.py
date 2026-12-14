@@ -22,7 +22,7 @@ def split_test_tail(
 def clean(df: pd.DataFrame) -> pd.DataFrame:
     """Исправляет известные аномалии в данных
     """
-    df["Regon_Code"] = df["Region_Code"].replace({39.2: 39})
+    df["Region_Code"] = df["Region_Code"].replace({39.2: 39})
     return df
 
 
