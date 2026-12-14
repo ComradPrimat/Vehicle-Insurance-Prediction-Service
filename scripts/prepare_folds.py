@@ -30,7 +30,7 @@ def main() -> None:
         seed=args.seed,
     )
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
 
     manifest.to_parquet(
         args.output_dir / "folds.parquet",

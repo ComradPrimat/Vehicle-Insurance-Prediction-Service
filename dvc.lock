@@ -29,3 +29,57 @@ stages:
       hash: md5
       md5: b28a22906203faaac4229a88310c2645
       size: 92014637
+  train_test_split:
+    cmd: "uv run python scripts/prepare_dataset.py --input data/raw/train.csv --output-dir
+      data/processed --test_size 1000000\n"
+    deps:
+    - path: data/raw/train.csv
+      hash: md5
+      md5: 2b98731c7b38f8301c655ed1e5c629f5
+      size: 662779095
+    - path: scripts/prepare_dataset.py
+      hash: md5
+      md5: b062e0c44547d49e864780243f382052
+      size: 1074
+    - path: src/vehicle_insurance_prediction_service/ml/data.py
+      hash: md5
+      md5: 908a5301313f56e001b8c1ce7c7d2586
+      size: 3140
+    - path: uv.lock
+      hash: md5
+      md5: 563a0120b8e1bf298d3b3a2258bdbafd
+      size: 920316
+    outs:
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: 90c63a5c2e9d77749aa823ba66a8544f
+      size: 8800149
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: b28a22906203faaac4229a88310c2645
+      size: 92014637
+  kfold:
+    cmd: "uv run python scripts/prepare_folds.py --input data/processed/train.parquet
+      --output-dir data/processed --target Response --n-splits 5 --seed 42\n"
+    deps:
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: b28a22906203faaac4229a88310c2645
+      size: 92014637
+    - path: scripts/prepare_folds.py
+      hash: md5
+      md5: e1f63000a5a3d4460f2806da6e9b6841
+      size: 1029
+    - path: src/vehicle_insurance_prediction_service/ml/data.py
+      hash: md5
+      md5: 908a5301313f56e001b8c1ce7c7d2586
+      size: 3140
+    - path: uv.lock
+      hash: md5
+      md5: 563a0120b8e1bf298d3b3a2258bdbafd
+      size: 920316
+    outs:
+    - path: data/processed/folds.parquet
+      hash: md5
+      md5: 9d21b38e295057bdf7659972de6313b2
+      size: 37025858
