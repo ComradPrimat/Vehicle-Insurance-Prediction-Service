@@ -1,0 +1,64 @@
+"""Утилиты для работы с данными
+"""
+import pandas as pd
+
+
+def split_test_tail(
+    df: pd.DataFrame,
+    test_size: int
+)-> tuple[pd.DataFrame, pd.DataFrame]:
+    if test_size <= 0:
+        raise ValueError("Size of test part must be > 0")
+    if len(df) <= test_size:
+        raise ValueError("Dataset is too small")
+    train_val = df.iloc[:-test_size]
+    test = df.iloc[-test_size:]
+
+    return train_val, test
+
+
+def cast(df: pd.DataFrame) -> pd.DataFrame:
+    """Приводит типы столбцов на месте
+    """
+    # ID
+    df["id"] = df["id"].astype("int32")
+
+    # Пол категориальный
+    df["Gender"] = df["Gender"].astype("category")
+
+    # Возраст водителя
+    df["Age"] = df["Age"].astype("int8")
+
+    # Наличие водительского удостоверения
+    df["Driving_License"] = df["Driving_License"].astype("bool")
+
+    # Код региона
+    df["Region_Code"] = df["Region_Code"].astype("float32").astype("category")
+
+    # Наличие страховки
+    df["Previously_Insured"] = df["Previously_Insured"].astype("bool")
+
+    # Возраст автомобиля
+    vehicle_age_order = ["< 1 Year", "1-2 Year", "> 2 Years"]
+    df["Vehicle_Age"] = pd.Categorical(
+        df["Vehicle_Age"],
+        categories=vehicle_age_order,
+        ordered=True,
+    )
+
+    # Наличие повреждений автомобиля
+    df["Vehicle_Damage"] = df["Vehicle_Damage"].map({"Yes": True, "No": False})
+
+    # Годовая страховая премия
+    df["Annual_Premium"] = df["Annual_Premium"].astype("float32")
+
+    # Канал продаж
+    df["Policy_Sales_Channel"] = df["Policy_Sales_Channel"].astype("int16").astype("category")
+
+    # Степень древности автомобиля
+    df["Vintage"] = df["Vintage"].astype("int16")
+
+    # Целевая переменная - гарантия страховки
+    df["Response"] = df["Response"].astype("bool")
+
+    return df
