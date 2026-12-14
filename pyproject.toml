@@ -11,6 +11,7 @@ dependencies = [
     "fastapi>=0.168.0",
     "numpy>=2.5.4",
     "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
     "pydantic>=2.14.3",
     "scikit-learn>=1.9.1",
     "uvicorn>=0.54.0",
