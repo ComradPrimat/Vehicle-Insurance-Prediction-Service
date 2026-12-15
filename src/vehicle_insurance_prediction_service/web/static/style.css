@@ -13,15 +13,20 @@
 #tail{left:99.03%;top:40%;height:9%;transform:rotate(14deg);width:.32%;background:#ff5e62;box-shadow:0 0 .8cqw .2cqw #ff233f}
 #auto.parked #tail{opacity:.95}
 /* Shared glass and seat. Each portrait occupies one cell of a 3 by 4 atlas. */
-#cabin{position:absolute;inset:0;overflow:hidden;
- clip-path:polygon(44.7% 35.1%,49.4% 14.9%,55% 14.2%,64.25% 14.7%,62.45% 32.3%,60.5% 34.3%);
- background:linear-gradient(178deg,#101b27 0 19%,#30475e 19.3%,#293f55 33%,#172431 33.4%)}
+/* Keep body paint off the quarter glass, leaving the mirror and chrome exposed. */
+#quarterGlass,#cabin{position:absolute;inset:0;overflow:hidden}
+#quarterGlass{clip-path:polygon(35.27% 34.12%,37.71% 29.70%,41.21% 24.17%,45.30% 18.51%,47.70% 16.16%,48.62% 15.47%,43.88% 35.50%,40.06% 35.50%,40.10% 32.87%,39.96% 30.52%,39.69% 29.56%,38.86% 29.70%,38.17% 30.25%,37.52% 31.35%,37.48% 33.01%,37.66% 34.12%,38.12% 34.81%,37.98% 35.36%,36.69% 35.08%);
+ background:url(./coupe.webp?v=10) center/contain no-repeat}
+#quarterGlass:before{content:"";position:absolute;inset:0;
+ mask-image:radial-gradient(ellipse 2.6% 6.2% at 41.8% 34.2%,transparent 34%,#000 100%)}
+#quarterGlass:before,#cabin{background:linear-gradient(178deg,#101b27 0 19%,#30475e 19.3%,#293f55 33%,#172431 33.4%)}
+#cabin{clip-path:polygon(44.7% 35.1%,49.4% 14.9%,55% 14.2%,64.25% 14.7%,62.45% 32.3%,60.5% 34.3%)}
 #cabin:before{content:"";position:absolute;inset:24% 35% 60% 60%;border-radius:45%;transform:skew(-15deg);background:linear-gradient(100deg,#253749,#0b1320 52%)}
 .driver{position:absolute;left:52.3%;top:15.2%;width:9.7%;aspect-ratio:4/3;
  background:url(./profiles.webp) no-repeat;background-size:300% 400%;
  opacity:0;transition:opacity .28s ease;filter:brightness(.86) saturate(.74)}
 .driver.visible{opacity:1}
-#cabin:after{content:"";position:absolute;inset:14% 35% 64% 44%;background:linear-gradient(115deg,#8cb6dc0a,#a2bfdb10 45%,transparent 65%,#07162588),linear-gradient(#091421ed,transparent 38%,#42729520 68%,#0e192775)}
+#quarterGlass:after,#cabin:after{content:"";position:absolute;inset:14% 35% 64% 34%;background:linear-gradient(115deg,#8cb6dc0a,#a2bfdb10 45%,transparent 65%,#07162588),linear-gradient(#091421ed,transparent 38%,#42729520 68%,#0e192775)}
 .detail{position:absolute;background:url(./details.webp) no-repeat;background-size:200% 200%;opacity:0;transition:opacity .42s}
 .sticker{left:42%;top:28.3%;width:2.3%;aspect-ratio:1;background-position:100% 0;transform:skew(-12deg);filter:brightness(.83) saturate(.85)}
 .insured .sticker{opacity:.92}
