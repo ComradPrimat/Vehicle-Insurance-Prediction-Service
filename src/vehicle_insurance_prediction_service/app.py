@@ -1,108 +1,18 @@
-"""FastAPI application: CatBoost inference + Swagger/OpenAPI documentation."""
-import json
+"""Web form and API gateway, with optional in-process prediction for local use."""
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Literal
 
-import pandas as pd
-from catboost import CatBoostClassifier
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.openapi.docs import get_swagger_ui_html
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
-from pydantic import BaseModel, ConfigDict, Field
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 
-from .features import prepare
+from .poster_contract import Poster
+from .inference import TAGS, Customer, Explanation, Health, LocalInference, Prediction, router
 
-ROOT = Path(__file__).resolve().parents[2]
 WEB = Path(__file__).resolve().parent / "web"
-ARTIFACTS = ROOT / "artifacts"
 
-DEFAULT_THRESHOLD = 0.5
-
-
-def _metrics() -> dict:
-    path = ARTIFACTS / "metrics.json"
-    if not path.exists():
-        return {}
-    try:
-        return json.loads(path.read_text())
-    except (ValueError, OSError):
-        return {}
-
-
-def _model_version() -> str:
-    return str(_metrics().get("model_version", "v0.1.0"))
-
-
-class Customer(BaseModel):
-    """Профиль клиента — ровно те 10 признаков, на которых обучена модель.
-
-    Все поля обязательны; лишние поля запрещены (HTTP 422).
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-        allow_inf_nan=False,
-        json_schema_extra={
-            "example": {
-                "Gender": "Male",
-                "Age": 44,
-                "Driving_License": 1,
-                "Region_Code": 28,
-                "Previously_Insured": 0,
-                "Vehicle_Age": "1-2 Year",
-                "Vehicle_Damage": "Yes",
-                "Annual_Premium": 40454,
-                "Policy_Sales_Channel": 26,
-                "Vintage": 217,
-            }
-        },
-    )
-
-    Gender: Literal["Male", "Female"] = Field(description="Пол клиента")
-    Age: int = Field(ge=18, le=100, description="Возраст, лет (18–100)")
-    Driving_License: Literal[0, 1] = Field(description="Есть водительские права: 1 — да, 0 — нет")
-    Region_Code: int = Field(ge=0, le=52, description="Код региона из датасета (0–52)")
-    Previously_Insured: Literal[0, 1] = Field(
-        description="Клиент уже застрахован: 1 — да, 0 — нет. Самый сильный признак модели."
-    )
-    Vehicle_Age: Literal["< 1 Year", "1-2 Year", "> 2 Years"] = Field(
-        description="Возраст автомобиля"
-    )
-    Vehicle_Damage: Literal["Yes", "No"] = Field(
-        description="Были ли повреждения автомобиля"
-    )
-    Annual_Premium: float = Field(ge=0, description="Годовая страховая премия в единицах датасета")
-    Policy_Sales_Channel: int = Field(
-        ge=1, le=163, description="Код канала продаж из датасета (1–163)"
-    )
-    Vintage: int = Field(ge=0, le=400, description="Дней сотрудничества с клиентом (0–400)")
-
-
-class Prediction(BaseModel):
-    """Результат прогноза."""
-
-    probability: float = Field(
-        ge=0, le=1, description="Оценённая моделью вероятность отклика (Response = 1)"
-    )
-    Response: int = Field(description="Бинарный прогноз при пороге `threshold`")
-    threshold: float = Field(description="Порог бинаризации, применённый к вероятности")
-    model_version: str = Field(description="Версия загруженного артефакта модели")
-
-
-class Health(BaseModel):
-    status: Literal["ready", "model_missing"] = Field(description="Готовность сервиса к прогнозу")
-
-
-class Error(BaseModel):
-    detail: str | list[dict] = Field(description="Описание ошибки")
-
-
-TAGS = [
-    {"name": "inference", "description": "Прогноз отклика на предложение автострахования."},
-    {"name": "service", "description": "Состояние сервиса и метаданные модели."},
-]
 
 DESCRIPTION = """
 Сервис прогнозирования отклика на предложение автострахования.
@@ -119,21 +29,56 @@ DESCRIPTION = """
 
 ### Ошибки
 * **422** — неверное поле, диапазон или категория (Pydantic).
-* **503** — артефакт модели не загружен.
+* **503** — модель не загружена или сервис прогнозов недоступен.
 
 Интерактивная форма: [`/`](/) · Метрики модели: [`/api/model`](/api/model)
 """.strip()
 
 
+class RemoteInference:
+    """Forward validated requests only to the configured internal service."""
+
+    def __init__(self, client):
+        self.client = client
+
+    def _request(self, method, path, schema=None, **kwargs):
+        import httpx
+
+        try:
+            response = self.client.request(method, path, **kwargs)
+            response.raise_for_status()
+            payload = response.json()
+            if not isinstance(payload, dict):
+                raise ValueError("Expected a JSON object")
+            return schema.model_validate(payload) if schema else payload
+        except (httpx.HTTPError, ValueError) as exc:
+            raise HTTPException(status_code=503, detail="Inference unavailable.") from exc
+
+    def health(self) -> Health:
+        return self._request("GET", "/api/health", Health)
+
+    def model_info(self) -> dict:
+        return self._request("GET", "/api/model")
+
+    def explain(self, customer: Customer) -> Explanation:
+        return self._request("POST", "/api/explain", Explanation, json=customer.model_dump())
+
+    def predict(self, customer: Customer) -> Prediction:
+        return self._request("POST", "/api/predict", Prediction, json=customer.model_dump())
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    path = Path(os.environ.get("MODEL_PATH", str(ARTIFACTS / "model.cbm")))
-    app.state.model = None
-    if path.exists():
-        model = CatBoostClassifier()
-        model.load_model(str(path))
-        app.state.model = model
-    yield
+    url = os.getenv("INFERENCE_URL")
+    if url:
+        import httpx
+
+        with httpx.Client(base_url=url, timeout=5, trust_env=False) as client:
+            app.state.backend = RemoteInference(client)
+            yield
+    else:
+        app.state.backend = LocalInference()
+        yield
 
 
 app = FastAPI(
@@ -148,6 +93,54 @@ app = FastAPI(
     docs_url=None,
     redoc_url=None,
 )
+
+app.include_router(router)
+app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
+
+
+@app.get("/api/poster/providers")
+async def poster_providers():
+    url = os.getenv("POSTER_SERVICE_URL")
+    if not url:
+        return {}
+    import httpx
+    headers = {}
+    if token := os.getenv("POSTER_SERVICE_TOKEN"):
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        async with httpx.AsyncClient(timeout=4, trust_env=False) as client:
+            res = await client.get(url.rstrip('/') + '/providers', headers=headers)
+            res.raise_for_status()
+            values = res.json()
+            return {k: values.get(k) is True for k in ('flux', 'sd-turbo')}
+    except (httpx.HTTPError, ValueError, AttributeError):
+        return {}
+
+
+@app.post("/api/poster", response_class=Response, summary="Портрет водителя")
+async def create_poster(spec: Poster):
+    url = os.getenv("POSTER_SERVICE_URL")
+    if not url:
+        raise HTTPException(503, "Генерация не подключена.")
+    import httpx
+
+    headers = {}
+    if token := os.getenv("POSTER_SERVICE_TOKEN"):
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        async with httpx.AsyncClient(timeout=160, trust_env=False) as client:
+            result = await client.post(url, json=spec.model_dump(), headers=headers)
+            if result.status_code == 429:
+                raise HTTPException(429, "Лимит запросов или генератор занят.")
+            result.raise_for_status()
+    except httpx.HTTPError as exc:
+        raise HTTPException(503, "Сервис постеров недоступен.") from exc
+    content = result.content
+    image_type = 'image/jpeg' if content.startswith(b'\xff\xd8\xff') else 'image/png'
+    if not content.startswith((b'\x89PNG\r\n\x1a\n', b'\xff\xd8\xff')) or len(content)>8*1024*1024:
+        raise HTTPException(502, "Некорректное изображение.")
+    return Response(content, media_type=image_type, headers={"Cache-Control": "no-store"})
+
 
 SWAGGER_CSS = """
 <style>
@@ -209,76 +202,9 @@ def redoc_ui() -> HTMLResponse:
 
 
 @app.get("/", include_in_schema=False)
-def home() -> FileResponse:
+def home() -> HTMLResponse:
     """Веб-форма прогноза."""
-    return FileResponse(WEB / "index.html")
-
-
-@app.get(
-    "/api/health",
-    tags=["service"],
-    summary="Готовность сервиса",
-    description="Возвращает `ready`, если артефакт модели загружен при старте, иначе `model_missing`.",
-    response_model=Health,
-)
-def health() -> Health:
-    return Health(status="ready" if app.state.model is not None else "model_missing")
-
-
-@app.get(
-    "/api/model",
-    tags=["service"],
-    summary="Метрики и версия модели",
-    description=(
-        "Содержимое `artifacts/metrics.json`: качество на holdout, число строк, "
-        "версия и происхождение артефакта."
-    ),
-    responses={200: {"description": "Метрики модели или `{'status': 'model_missing'}`."}},
-)
-def model_info() -> JSONResponse:
-    metrics = _metrics()
-    return JSONResponse(metrics if metrics else {"status": "model_missing"})
-
-
-@app.post(
-    "/api/predict",
-    tags=["inference"],
-    summary="Вероятность отклика",
-    description=(
-        "Принимает профиль клиента, валидирует его по схеме `Customer` и возвращает "
-        "вероятность положительного отклика. Порог бинаризации — 0.5."
-    ),
-    response_model=Prediction,
-    responses={
-        200: {
-            "description": "Успешный прогноз.",
-            "content": {
-                "application/json": {
-                    "example": {
-                        "probability": 0.3319,
-                        "Response": 0,
-                        "threshold": 0.5,
-                        "model_version": "v1.0.0",
-                    }
-                }
-            },
-        },
-        422: {"model": Error, "description": "Ошибка валидации входных данных."},
-        503: {"model": Error, "description": "Модель не загружена."},
-    },
-)
-def predict(customer: Customer) -> Prediction:
-    if app.state.model is None:
-        raise HTTPException(
-            status_code=503,
-            detail="Model not trained. Download data, run train.py, then restart the server.",
-        )
-    probability = float(
-        app.state.model.predict_proba(prepare(pd.DataFrame([customer.model_dump()])))[:, 1][0]
-    )
-    return Prediction(
-        probability=probability,
-        Response=int(probability >= DEFAULT_THRESHOLD),
-        threshold=DEFAULT_THRESHOLD,
-        model_version=_model_version(),
-    )
+    html = (WEB / "index.html").read_text()
+    if os.getenv("POSTER_SERVICE_URL"):
+        html = html.replace('id="art" hidden', 'id="art"')
+    return HTMLResponse(html)

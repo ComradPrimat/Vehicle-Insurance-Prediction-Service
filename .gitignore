@@ -222,3 +222,10 @@ __marimo__/
 artifacts/
 runtime/
 *.csv
+
+# Private service credentials and local generator files
+*.env
+.env.*
+token_cloud.txt
+*.safetensors
+*.gguf
