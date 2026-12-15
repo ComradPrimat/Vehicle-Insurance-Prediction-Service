@@ -225,7 +225,7 @@ tzlocal                              5.4.5
 uri-template                         1.3.0
 urllib3                              2.8.0
 uvicorn                              0.56.0
-vehicle-insurance-prediction-service 0.1.0        /home/comradprimat/projects/vehicle_insurance_prediction_service
+vehicle-insurance-prediction-service 0.1.0        /home/comradprimat/projects/Vehicle-Insurance-Prediction-Service
 vine                                 5.1.0
 voluptuous                           0.16.0
 wcwidth                              0.9.6
