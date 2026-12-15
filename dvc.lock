@@ -47,8 +47,8 @@ stages:
       size: 3140
     - path: uv.lock
       hash: md5
-      md5: 68111b0251147a9d7ad8604909c67d0c
-      size: 920389
+      md5: 74a10ad335e0157892292607dc33919e
+      size: 929656
     outs:
     - path: data/processed/test.parquet
       hash: md5
@@ -76,8 +76,8 @@ stages:
       size: 3140
     - path: uv.lock
       hash: md5
-      md5: 68111b0251147a9d7ad8604909c67d0c
-      size: 920389
+      md5: 74a10ad335e0157892292607dc33919e
+      size: 929656
     outs:
     - path: data/processed/folds.parquet
       hash: md5
