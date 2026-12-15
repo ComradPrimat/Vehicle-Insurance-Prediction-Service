@@ -80,6 +80,7 @@ class Prediction(BaseModel):
     )
     Response: int = Field(description="Бинарный прогноз при пороге `threshold`")
     threshold: float = Field(description="Порог бинаризации, применённый к вероятности")
+    model_type: str = "CatBoost"
     model_version: str = Field(description="Версия загруженного артефакта модели")
 
 
@@ -164,9 +165,16 @@ class LocalInference:
         return explain_profile(self.model, customer)
 
 
+def create_backend():
+    if os.getenv('REQUIRE_XGBOOST') == '1' or any(os.getenv(key) for key in ('MLFLOW_MODEL_DIR', 'MLFLOW_MODEL_URI', 'MLFLOW_RUN_ID')):
+        from .xgb_serving import XGBInference
+        return XGBInference()
+    return LocalInference()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.backend = LocalInference()
+    app.state.backend = create_backend()
     yield
 
 

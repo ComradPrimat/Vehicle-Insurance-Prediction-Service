@@ -18,6 +18,15 @@ COPY src/vehicle_insurance_prediction_service/ /app/src/vehicle_insurance_predic
 EXPOSE 8000
 CMD ["uvicorn", "vehicle_insurance_prediction_service.inference:app", "--host", "0.0.0.0", "--port", "8000"]
 
+FROM api AS xgboost
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir mlflow-skinny==3.18.1 skops==0.16.0 xgboost-cpu==3.4.1 \
+    pandas==3.1.2 numpy==2.5.5 scipy==1.18.1 scikit-learn==1.10.0
+COPY src/vehicle_insurance_prediction_service/ /app/src/vehicle_insurance_prediction_service/
+EXPOSE 8000
+CMD ["uvicorn", "vehicle_insurance_prediction_service.inference:app", "--host", "0.0.0.0", "--port", "8000"]
+
 # Preserve the single-process runtime for plain docker build.
 FROM inference AS local
 EXPOSE 8007

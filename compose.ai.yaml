@@ -1,0 +1,38 @@
+services:
+  web:
+    environment:
+      POSTER_SERVICE_URL: http://portrait:18009/api/poster
+      VIBE_URL: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID:?Set account ID}/ai/v1/chat/completions
+      VIBE_MODEL: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    secrets:
+      - flux_token
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        VIBE_API_KEY="$$(cat /run/secrets/flux_token)"
+        test -n "$$VIBE_API_KEY"
+        export VIBE_API_KEY
+        exec uvicorn vehicle_insurance_prediction_service.app:app --host 0.0.0.0 --port 8007
+  portrait:
+    build:
+      context: .
+      target: web
+    restart: unless-stopped
+    init: true
+    secrets:
+      - flux_token
+    environment:
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:?Set account ID}
+      CLOUDFLARE_WORKERS_FREE_CONFIRMED: ${CLOUDFLARE_WORKERS_FREE_CONFIRMED:?Confirm Workers Free}
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        CLOUDFLARE_API_TOKEN="$$(cat /run/secrets/flux_token)"
+        test -n "$$CLOUDFLARE_API_TOKEN"
+        export CLOUDFLARE_API_TOKEN
+        exec uvicorn vehicle_insurance_prediction_service.poster:app --host 0.0.0.0 --port 18009
+secrets:
+  flux_token:
+    file: ${FLUX_TOKEN_FILE:?Specify absolute path outside checkout}

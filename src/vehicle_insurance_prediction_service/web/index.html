@@ -7,9 +7,11 @@
 <link rel="preload" as="image" href="./static/coupe.webp?v=10">
 <link rel="preload" as="fetch" crossorigin href="./static/controls.json">
 <link rel="stylesheet" href="./static/style.css?v=13">
+<link rel="stylesheet" href="./static/vibe.css?v=1">
 <body>
 <header>
  <strong>Отклик</strong>
+ <button id="vibe" hidden disabled aria-haspopup="dialog" title="Отправить 10 полей анкеты в LLM"><span aria-hidden="true"></span>Прогноз по вайбику</button>
  <button id="art" hidden disabled>Портрет покупателя</button>
  <button id="about" class="info" aria-label="О модели" title="О модели">i</button>
 </header>
@@ -56,6 +58,17 @@
    <div id="fields"></div>
  </form>
 </main>
+<dialog id="vibePanel" aria-labelledby="vibeTitle">
+ <button id="vibeClose" aria-label="Закрыть">×</button>
+ <h2 id="vibeTitle">Прогноз по вайбику</h2>
+ <div id="vibeOrb">
+  <canvas aria-hidden="true"></canvas>
+  <strong id="vibeScore" aria-hidden="true"></strong>
+ </div>
+ <div id="vibeStatus" role="status"></div>
+ <p id="vibeBase"></p>
+ <button id="vibeRetry" hidden>Повторить</button>
+</dialog>
 <dialog id="studio" aria-labelledby="posterTitle">
  <button id="exitStudio" aria-label="Закрыть">×</button>
  <h2 id="posterTitle">Портрет покупателя</h2>
@@ -87,6 +100,7 @@
  <p id="quality"></p>
  <a href="./api/model" target="_blank">Метрики ↗</a> · <a href="./docs" target="_blank">API ↗</a>
 </dialog>
-<dialog id="reasons"><button id="dismiss" aria-label="Закрыть">×</button><h2>Что повлияло</h2><div id="factors"></div></dialog><script src="./static/app.js?v=13"></script>
+<dialog id="reasons"><button id="dismiss" aria-label="Закрыть">×</button><h2>Что повлияло</h2><div id="factors"></div></dialog><script src="./static/app.js?v=15"></script>
 <script src="./static/studio.js?v=13"></script>
+<script src="./static/vibe.js?v=2"></script>
 </body></html>

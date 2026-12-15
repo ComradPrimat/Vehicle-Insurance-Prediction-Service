@@ -1,0 +1,18 @@
+services:
+  inference:
+    build:
+      target: xgboost
+    environment:
+      REQUIRE_XGBOOST: "1"
+      MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:-}
+      MLFLOW_MODEL_URI: ${MLFLOW_MODEL_URI:-}
+      MLFLOW_RUN_ID: ${MLFLOW_RUN_ID:-}
+      MLFLOW_MODEL_DIR: ${MLFLOW_MODEL_DIR:-}
+      MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD: "false"
+      MLFLOW_HTTP_REQUEST_MAX_RETRIES: "2"
+      MLFLOW_HTTP_REQUEST_TIMEOUT: "120"
+      MLFLOW_DISABLE_TELEMETRY: "true"
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+      OMP_NUM_THREADS: "2"
+    healthcheck:
+      start_period: 180s

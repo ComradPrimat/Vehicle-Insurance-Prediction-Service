@@ -4,6 +4,8 @@
 
 ---
 
+[Запуск XGBoost из MLflow и подключение генерации](docs/xgboost.md) · [Пилот Llama](docs/vibe.md)
+
 [Демонстрация и макеты](docs/wow.md) · [Анализ данных](docs/eda/index.html) · [Сервис прогнозов](docs/inference.md) · [Портрет покупателя](docs/posters.md)
 
 ## 1. Функциональные требования

@@ -44,6 +44,9 @@ services:
       INFERENCE_URL: http://inference:8000
       POSTER_SERVICE_URL: ${POSTER_SERVICE_URL:-}
       POSTER_SERVICE_TOKEN: ${POSTER_SERVICE_TOKEN:-}
+      VIBE_URL: ${VIBE_URL:-}
+      VIBE_MODEL: ${VIBE_MODEL:-}
+      VIBE_API_KEY: ${VIBE_API_KEY:-}
     healthcheck:
       test:
         - CMD

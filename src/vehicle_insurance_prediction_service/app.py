@@ -9,7 +9,8 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from .poster_contract import Poster
-from .inference import TAGS, Customer, Explanation, Health, LocalInference, Prediction, router
+from .vibe import router as vibe_router
+from .inference import TAGS, Customer, Explanation, Health, create_backend, Prediction, router
 
 WEB = Path(__file__).resolve().parent / "web"
 
@@ -17,8 +18,7 @@ WEB = Path(__file__).resolve().parent / "web"
 DESCRIPTION = """
 Сервис прогнозирования отклика на предложение автострахования.
 
-Модель — CatBoost, обученная на данных Kaggle **Playground Series S4E7**
-(11.5 млн строк, holdout — последний 1 млн).
+Модель обучена на данных Kaggle **Playground Series S4E7**. Версия доступна в /api/model.
 
 **Что означает `Response = 1`:** клиент заинтересовался предложением.
 Это не оценка права на страхование и не решение о выдаче полиса.
@@ -77,7 +77,7 @@ async def lifespan(app: FastAPI):
             app.state.backend = RemoteInference(client)
             yield
     else:
-        app.state.backend = LocalInference()
+        app.state.backend = create_backend()
         yield
 
 
@@ -95,6 +95,7 @@ app = FastAPI(
 )
 
 app.include_router(router)
+app.include_router(vibe_router)
 app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
 
 
@@ -207,4 +208,6 @@ def home() -> HTMLResponse:
     html = (WEB / "index.html").read_text()
     if os.getenv("POSTER_SERVICE_URL"):
         html = html.replace('id="art" hidden', 'id="art"')
+    if os.getenv("VIBE_URL") and os.getenv("VIBE_MODEL"):
+        html = html.replace('id="vibe" hidden', 'id="vibe"')
     return HTMLResponse(html)

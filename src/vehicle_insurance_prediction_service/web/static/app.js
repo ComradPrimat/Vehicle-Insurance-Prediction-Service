@@ -13,6 +13,7 @@ const fields = [
 ];
 const initial = Object.fromEntries(fields.flat().map(([key,,v]) => [key,v]));
 let data = {...initial}, motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let modelName = "Модель";
 let current = 0, target = 0, previous = null, sequence = 0, timer, controller, tween;
 const fmt = n => n.toFixed(2).replace('.',',');
 function animate(el, frames, duration=400) {
@@ -219,6 +220,7 @@ function predict(){
   controller?.abort();
   cancelAnimationFrame(tween);
   $('#why').disabled=true;
+  $('#vibe').disabled=true;
   $('#art').disabled=true;
 
   $('#change').textContent='';
@@ -232,10 +234,12 @@ function predict(){
     try{
       const result=await request('predict',controller.signal);
       if(id!==sequence)return;
+      modelName=result.model_type||'Модель';
       target=result.probability;
       $('#change').textContent='';
       previous=target;
       $('#why').disabled=false;
+      $('#vibe').disabled=false;
       $('#art').disabled=false;
 
       const from=current,start=performance.now();
@@ -315,7 +319,8 @@ form.onsubmit=e=>e.preventDefault();
 form.onreset=e=>{e.preventDefault();data={...initial};previous=null;selectedTab=0;render();predict()};
 function loadQuality(){
   fetch('./api/model').then(r=>r.json()).then(m=>{
-  if(m.holdout)$('#quality').textContent='CatBoost '+m.model_version+' · ROC AUC '+m.holdout.roc_auc.toFixed(4)+' · проверка на '+m.holdout_rows.toLocaleString('ru')+' строках.';
+  if(m.model_type==='XGBoost')$('#quality').textContent='XGBoost · '+m.model_version;
+  else if(m.holdout)$('#quality').textContent='CatBoost '+m.model_version+' · ROC AUC '+m.holdout.roc_auc.toFixed(4)+' · проверка на '+m.holdout_rows.toLocaleString('ru')+' строках.';
 }).catch(()=>{});
 }
 
