@@ -6,11 +6,11 @@
 <link rel="preload" as="image" href="./static/alpine.webp">
 <link rel="preload" as="image" href="./static/coupe.webp?v=10">
 <link rel="preload" as="fetch" crossorigin href="./static/controls.json">
-<link rel="stylesheet" href="./static/style.css?v=10">
+<link rel="stylesheet" href="./static/style.css?v=13">
 <body>
 <header>
  <strong>Отклик</strong>
- <button id="art" hidden disabled>Мой портрет</button>
+ <button id="art" hidden disabled>Портрет покупателя</button>
  <button id="about" class="info" aria-label="О модели" title="О модели">i</button>
 </header>
 <main>
@@ -39,12 +39,11 @@
       <path d="M300 169 L735 167" stroke-width=".65"/>
       <rect x="588" y="129" width="35" height="10" rx="4"/>
      </g>
-     <g id="protection" stroke="#89d9ff" stroke-width="2" fill="none">
-      <path d="M3 177Q71 120 280 98L454 38Q500 24 670 30L991 112Q1013 155 973 207"/>
-     </g>
-     <g id="scratch" stroke="#54301c" fill="none"><path d="M456 224l47-27m-38 32 56-34m-40 31 34-19"/></g>
-     <g id="shield" transform="translate(670 183)" fill="#f9f6ed" stroke="#1d1b17" stroke-width="2"><path d="M0 0l14 5v10q0 12-14 18-14-6-14-18V5Z"/><path d="m-7 15 5 5 9-10" fill="none"/></g>
     </svg>
+    <div class="detail sticker" aria-hidden="true"></div>
+    <div class="detail dent" aria-hidden="true"></div>
+    <div class="detail dust" aria-hidden="true"></div>
+    <div class="detail patina" aria-hidden="true"></div>
    </div>
   </div>
  </section>
@@ -59,18 +58,15 @@
 </main>
 <dialog id="studio" aria-labelledby="posterTitle">
  <button id="exitStudio" aria-label="Закрыть">×</button>
- <h2 id="posterTitle">Портрет водителя</h2>
+ <h2 id="posterTitle">Портрет покупателя</h2>
  <p class="description">Портрет вымышленного водителя. Возраст и пол берём из анкеты, цвет и детали салона — у купе.</p>
- <label class="provider">Генератор <select id="provider">
-  <option value="flux">FLUX.1 Schnell</option>
-  <option value="sd-turbo">SD-Turbo</option>
- </select></label>
+
  <div id="scenes" role="group" aria-label="Место съёмки">
   <button data-scene="alpine" aria-pressed="true">Горы</button>
   <button data-scene="city" aria-pressed="false">Ночной город</button>
   <button data-scene="coast" aria-pressed="false">Побережье</button>
  </div>
- <canvas id="print" width="1024" height="1280" hidden></canvas>
+ <canvas id="print" width="1024" height="1024" hidden></canvas>
  <p id="progress" role="status"></p>
  <div class="actions"><button id="generate">Создать</button><a hidden id="save" download="otklik-portrait.png">Скачать PNG</a></div>
 </dialog>
@@ -91,6 +87,6 @@
  <p id="quality"></p>
  <a href="./api/model" target="_blank">Метрики ↗</a> · <a href="./docs" target="_blank">API ↗</a>
 </dialog>
-<dialog id="reasons"><button id="dismiss" aria-label="Закрыть">×</button><h2>Что повлияло</h2><div id="factors"></div></dialog><script src="./static/app.js?v=10"></script>
-<script src="./static/studio.js?v=10"></script>
+<dialog id="reasons"><button id="dismiss" aria-label="Закрыть">×</button><h2>Что повлияло</h2><div id="factors"></div></dialog><script src="./static/app.js?v=13"></script>
+<script src="./static/studio.js?v=13"></script>
 </body></html>

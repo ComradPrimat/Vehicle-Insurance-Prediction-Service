@@ -1,7 +1,6 @@
 #auto:before{content:"";position:absolute;bottom:4%;left:0;width:100%;height:7%;border-radius:50%;background:#000000ed;filter:blur(.65cqw)}
 #auto img,#auto svg{width:100%;position:absolute;inset:0}
 #auto g{opacity:0;transition:opacity .45s}
-#auto.insured #shield,#auto.damaged #scratch{opacity:1}
 .rim{position:absolute;top:51.99%;width:10%;aspect-ratio:1;clip-path:circle(49%);background:url(./coupe.webp?v=10) no-repeat;background-size:1000% auto;will-change:transform}
 .front{left:17.7%;background-position:19.667% 74.27%}
 .rear{left:75.9%;background-position:84.333% 74.27%}
@@ -9,21 +8,30 @@
 #auto img{filter:saturate(.92) brightness(1);transition:filter .7s}
 #auto[data-age="new"] img{filter:brightness(1.07) saturate(.85)}
 #auto[data-age="classic"] img{filter:sepia(.14) brightness(.9) saturate(.8)}
-#auto.insured #protection{opacity:.9;filter:drop-shadow(0 0 4px #339cff)}
-#auto #scratch{stroke:#462f2b;stroke-width:1.45}
 #finish{position:absolute;inset:0;mask:url(./coupe.webp?v=10) center/contain no-repeat;mix-blend-mode:screen;background:linear-gradient(110deg,transparent 32%,#a4d7ff80 44%,#ffffffcb 49%,transparent 57%) no-repeat;background-size:300% 100%;background-position:100% 0;opacity:0}
 #beam,#tail{position:absolute;transition:opacity .45s;opacity:0}
 #tail{left:99.03%;top:40%;height:9%;transform:rotate(14deg);width:.32%;background:#ff5e62;box-shadow:0 0 .8cqw .2cqw #ff233f}
 #auto.parked #tail{opacity:.95}
-/* Main door glass in the 2172 x 724 source. Both profiles sit behind one reflection. */
-#cabin{position:absolute;inset:0;overflow:hidden;background:#15212f;
- clip-path:polygon(44.7% 35.1%,49.4% 14.9%,55% 14.2%,64.25% 14.7%,62.45% 32.3%,60.5% 34.3%)}
-.driver{position:absolute;left:46.5%;top:16.25%;width:16%;aspect-ratio:2;
- background:url(./drivers.webp) no-repeat;background-size:300% 400%;
- opacity:0;transition:opacity .32s ease;filter:brightness(.93) saturate(.75);
- mask-image:linear-gradient(90deg,transparent,#000 7%,#000 84%,transparent)}
+/* Shared glass and seat. Each portrait occupies one cell of a 3 by 4 atlas. */
+#cabin{position:absolute;inset:0;overflow:hidden;
+ clip-path:polygon(44.7% 35.1%,49.4% 14.9%,55% 14.2%,64.25% 14.7%,62.45% 32.3%,60.5% 34.3%);
+ background:linear-gradient(178deg,#101b27 0 19%,#30475e 19.3%,#293f55 33%,#172431 33.4%)}
+#cabin:before{content:"";position:absolute;inset:24% 35% 60% 60%;border-radius:45%;transform:skew(-15deg);background:linear-gradient(100deg,#253749,#0b1320 52%)}
+.driver{position:absolute;left:52.3%;top:15.2%;width:9.7%;aspect-ratio:4/3;
+ background:url(./profiles.webp) no-repeat;background-size:300% 400%;
+ opacity:0;transition:opacity .28s ease;filter:brightness(.86) saturate(.74)}
 .driver.visible{opacity:1}
-#cabin:after{content:"";position:absolute;inset:13% 35% 63% 44%;background:linear-gradient(119deg,#d2dcee54 9%,#adbdcf25 40%,transparent 40.3%,#bfcce617 73%,#04060a85 74%),linear-gradient(#0b0e1560,transparent 33%,#9aa7b420)}
+#cabin:after{content:"";position:absolute;inset:14% 35% 64% 44%;background:linear-gradient(115deg,#8cb6dc0a,#a2bfdb10 45%,transparent 65%,#07162588),linear-gradient(#091421ed,transparent 38%,#42729520 68%,#0e192775)}
+.detail{position:absolute;background:url(./details.webp) no-repeat;background-size:200% 200%;opacity:0;transition:opacity .42s}
+.sticker{left:42%;top:28.3%;width:2.3%;aspect-ratio:1;background-position:100% 0;transform:skew(-12deg);filter:brightness(.83) saturate(.85)}
+.insured .sticker{opacity:.92}
+.dent{left:43%;top:50%;width:14%;height:20%;mix-blend-mode:hard-light;filter:brightness(.72) contrast(1.4);mask-image:radial-gradient(ellipse closest-side,black 42%,transparent)}
+.damaged .dent{opacity:.88}
+.dust,.patina{left:32%;width:40%;top:49%;height:23%;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 50% 90% at 50% 85%,black 65%,transparent)}
+.dust{background-position:0 100%;filter:contrast(1.6)}
+.patina{background-position:100% 100%}
+[data-age=modern] .dust{opacity:.62}
+[data-age=classic] .patina{opacity:.86}
 #beam{left:.87%;top:56.6%;width:.9%;height:.58%;transform:translate(-50%,-50%) rotate(-26deg);border-radius:100%;
  background:#fff;box-shadow:0 0 .24cqw #eaf6ff,0 0 .72cqw .14cqw #addaffad}
 #beam:before,#beam:after{content:"";position:absolute;transform:rotate(26deg);pointer-events:none}
@@ -42,7 +50,6 @@
 #auto[data-trim=onyx]{--paint:#343e52;--metal:#d8e4f5;--chrome:.94;--rim-tone:grayscale(.8) contrast(1.25) brightness(1.36)}
 #auto[data-trim=champagne]{--paint:#ffdc9d;--metal:#ffe4a0;--chrome:1;--rim-tone:sepia(.8) contrast(1.23) brightness(1.23)}
 #auto #chrome{opacity:var(--chrome)}
-#auto[data-trim=onyx] #scratch{stroke:#dce6f0}
 .rim{filter:var(--rim-tone);transition:filter .55s}
 .rim:after{content:"";position:absolute;inset:4%;border-radius:50%;border:.18cqw solid var(--metal);box-shadow:inset 0 0 .24cqw #fff9;opacity:var(--chrome);transition:opacity .55s}
 
@@ -74,9 +81,6 @@ main{position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:
 #auto:before{bottom:8%;height:5%;width:88%;left:6%;background:#060c15ed}
 #auto:after{content:"";position:absolute;inset:0;mask:url(./coupe.webp?v=10) center/contain no-repeat;background:linear-gradient(#b4d7ff0d,#5879a608 50%,#11192d20 75%,#09112310);mix-blend-mode:hard-light}
 #auto img{filter:saturate(.95) brightness(1)}
-#auto #scratch{stroke-width:1;opacity:0}
-#auto.damaged #scratch{opacity:.56}
-#auto.insured #protection{opacity:.58}
 
 /* Single translucent dock. */
 #profile{position:absolute;inset:auto 6.5% 4.6%;height:clamp(136px,17.8svh,204px);padding:clamp(14px,2svh,27px) 3.8% 0;border:1px solid #ebf5ff55;border-radius:clamp(44px,6svh,88px);background:linear-gradient(150deg,#79899e55,#1c233075 72%,#5965725c);box-shadow:inset 0 1px 0 #ffffff18,inset 0 -2px 6px #ffffff08,0 12px 38px #0003;backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%);display:flex;flex-direction:column;font-size:clamp(16px,1.44vw,25px);letter-spacing:-.026em}
@@ -102,9 +106,7 @@ option{background:#292e37;color:white}
 .field[data-key=Annual_Premium] input[type=number]{width:4.4em}
 .field input[type=range]{appearance:none;width:clamp(92px,10vw,195px);height:26px;background:linear-gradient(90deg,#fff var(--pos),#dae4f760 var(--pos)) center / 100% 3px no-repeat}
 .field input[type=range]::-webkit-slider-thumb{appearance:none;width:.87em;height:.87em;border-radius:50%;box-shadow:0 1px 5px #0003;background:#fff}
-.ends{display:none}
-.field small,#finishName{position:absolute;top:calc(100% + 4px);font-size:12px;letter-spacing:0;color:#e1ecff}
-.field small:not(:empty)~#finishName{display:none}
+.field small{position:absolute;top:calc(100% + 4px);font-size:12px;letter-spacing:0;color:#e1ecff}
 .field.invalid small{color:#ffe3cb}
 [role=switch] i{display:block;position:relative;width:2.34em;height:1.34em;border-radius:50px;background:#ffffff47;transition:background .22s}
 [role=switch] i:before{content:"";position:absolute;left:.13em;top:.13em;width:1.08em;height:1.08em;background:white;border-radius:50%;transition:transform .22s;box-shadow:0 1px 4px #0003}
@@ -128,8 +130,7 @@ dialog a,#motion{color:#97caff}
 #factors i{display:block;height:4px;background:var(--hot);margin-top:7px;transform-origin:left;animation:grow .65s ease-out}
 @keyframes grow{from{transform:scaleX(0)}}
 #studio{width:460px}
-#scenes,.actions,.provider{display:flex;align-items:center;gap:6px}
-.provider{margin:16px 0;justify-content:space-between}
+#scenes,.actions{display:flex;align-items:center;gap:6px}
 #compare,.comparison,#scenes button,.actions>*{flex:1;font-size:14px;border-radius:16px;padding:11px 5px;color:white;background:#ffffff18;text-align:center;text-decoration:none}
 #compare,.comparison{display:block;width:100%}
 .comparison strong{display:block;font-size:30px}
@@ -161,7 +162,7 @@ dialog a,#motion{color:#97caff}
  .field input[type=range],#panel-2 input[type=range]{width:44%}
  #panel-2 input[type=range]{width:32%}
  #panel-2 .field{min-height:54px}
- .field small,#finishName{top:auto;bottom:1px;font-size:11px}
+ .field small{top:auto;bottom:1px;font-size:11px}
  .field.invalid{padding-bottom:10px}
 }
 @media(max-width:450px){
@@ -196,9 +197,7 @@ dialog a,#motion{color:#97caff}
  #panel-2 input[type=range]{width:6vw}
 }
 
-/* Keep the native portrait in the Alpine photograph for the default driver. */
-#cabin[data-profile="2"]{opacity:0}
 #auto{filter:drop-shadow(0 .18vw .12vw #0006)}
 #auto:before{box-shadow:0 -1.8cqw 1.6cqw .75cqw #090f18a8}
-#auto #scratch{stroke:#cabdb2}
-#auto.damaged #scratch{opacity:.34}
+
+@media(max-width:390px){header{gap:10px}#art{font-size:14px}}

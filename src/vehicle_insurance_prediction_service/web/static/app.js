@@ -40,21 +40,18 @@ function numericControl(row,key,title,set){
   const range=document.createElement('input');
   Object.assign(range,{type:'range',min:premium?0:min,max:premium?1000:max});
   range.setAttribute('aria-label',title+' — шкала');
-  const ends=document.createElement('div');
-  ends.className='ends';
-  ends.innerHTML='<span>'+number(min)+'</span><span>'+number(max)+'</span>';
   const hint=document.createElement('small');
   hint.id=key+'-hint';
   hint.setAttribute('aria-live','polite');
   input.setAttribute('aria-describedby',hint.id);
-  row.append(label,range,ends,hint);
+  row.append(label,range,hint);
   function sync(){
     const v=input.valueAsNumber;
     const valid=input.validity.valid;
     row.classList.toggle('invalid',!valid);
     input.setAttribute('aria-invalid',!valid);
     hint.textContent=!valid?'Допустимо от '+number(min)+' до '+number(max):
-      premium && v>controls.lastSplit?'После '+number(controls.lastSplit)+' меняется только отделка.':'';
+      '';
     if(!valid)return;
     range.value=premium?Math.round(1000*Math.log(v/min)/Math.log(max/min)):v;
     range.setAttribute('aria-valuetext',number(v));
@@ -111,18 +108,11 @@ function touch(key){
   car.classList.toggle('licensed',driving);
   car.classList.toggle('parked',!driving);
   car.dataset.age={'< 1 Year':'new','1-2 Year':'modern','> 2 Years':'classic'}[data.Vehicle_Age];
-  $('#finishName').textContent=trim.name;
   if(['Annual_Premium','Vehicle_Age','Vehicle_Damage','Previously_Insured'].includes(key)){
     const finish=$('#finish');
     if(!finish.getAnimations().length)animate(finish,[
       {backgroundPosition:'100% 0',opacity:0},{opacity:.75,offset:.42},
       {backgroundPosition:'0% 0',opacity:0}],980);
-  }
-  if(key==='Vehicle_Damage'){
-    animate($('#scratch'),[{strokeDasharray:'0 90'},{strokeDasharray:'90 0'}],750);
-  }
-  if(key==='Previously_Insured'&&data.Previously_Insured){
-    animate($('#protection'),[{strokeDasharray:'0 1400'},{strokeDasharray:'1400 0'}],1000);
   }
   groupSummary();
   if(motion) impulse=1;
@@ -193,11 +183,6 @@ function render(){
         select.onchange=()=>set(Number(select.value));
       }else if(!opts.length){
         numericControl(row,key,title,set);
-        if(key==='Annual_Premium'){
-          const trim=document.createElement('span');
-          trim.id='finishName';
-          row.append(trim);
-        }
       }else if(opts.length===2 && key!=='Gender'){
         const b=document.createElement('button');
         b.type='button'; b.name=key;
@@ -236,7 +221,7 @@ function predict(){
   $('#why').disabled=true;
   $('#art').disabled=true;
 
-  $('#change').textContent='Обновляем…';
+  $('#change').textContent='';
   if(!form.checkValidity()){
     $('#change').textContent='Проверь значения полей';
     $('#value').textContent='—';
@@ -248,8 +233,7 @@ function predict(){
       const result=await request('predict',controller.signal);
       if(id!==sequence)return;
       target=result.probability;
-      const diff=(target-previous)*100;
-      $('#change').textContent=previous===null?'':(diff>0?'+':'')+fmt(diff)+' п. п.';
+      $('#change').textContent='';
       previous=target;
       $('#why').disabled=false;
       $('#art').disabled=false;
