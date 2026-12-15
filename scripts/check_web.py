@@ -27,13 +27,14 @@ with sync_playwright() as p:
     page.wait_for_function("x=>document.querySelector('.rim').style.transform!==x",arg=before)
     assert page.locator('#light').evaluate("""e=>{
       const box=e.getBoundingClientRect(),car=e.parentElement.getBoundingClientRect();
-      return Math.abs((box.x+box.width/2-car.x)/car.width-.0894)<.001 &&
-             Math.abs((box.y+box.height/2-car.y)/car.height-.6133)<.001;
+      return Math.abs((box.x+box.width/2-car.x)/car.width-.099)<.001 &&
+             Math.abs((box.y+box.height/2-car.y)/car.height-.5484)<.001;
     }""")
     page.screenshot(path=out/'web-desktop.png', full_page=True)
     with page.expect_response('**/api/predict') as r:
         page.locator('[name=Age]').fill('31')
     assert verify(r) != first
+    page.locator('#tab-1').click()
     with page.expect_response('**/api/predict') as r:
         page.locator('[name=Previously_Insured]').last.click()
     insured = verify(r)
@@ -45,10 +46,11 @@ with sync_playwright() as p:
         page.locator('#compare').click()
     assert other.value.json()['probability'] != insured
     page.locator('.comparison').wait_for()
-    page.evaluate("Promise.all(document.getAnimations().map(a=>a.finished))")
+    page.evaluate("Promise.all(document.querySelector('#reasons').getAnimations({subtree:true}).map(a=>a.finished))")
     page.screenshot(path=out/'web-explain.png')
     page.locator('#dismiss').click()
     page.locator('[name=Vehicle_Damage]').first.click()
+    page.locator('#tab-2').click()
     premium = page.locator('[name=Annual_Premium]')
     assert page.locator('[name=Policy_Sales_Channel] option').count()==146
     for amount, trim in [(3000,'graphite'),(32000,'silver'),(59000,'blue'),(112284,'onyx'),(240000,'champagne')]:
@@ -71,13 +73,19 @@ with sync_playwright() as p:
         premium.fill('2630')
     verify(r)
     page.screenshot(path=out/'web-policy.png',full_page=True)
+    page.locator('#about').click()
     page.locator('#motion').click()
+    page.locator('#close').click()
     with page.expect_response('**/api/predict') as r:
         page.locator('[type=reset]').click()
     assert verify(r) == first
-    for width in [320,390,768,850,1024]:
+    for width in [320,390,768,850,851,960,1024,1440]:
         page.set_viewport_size({'width':width,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+        for index in (1,2,0):
+            page.locator(f'#tab-{index}').click()
+            assert page.locator(f'#panel-{index}').is_visible()
+            assert page.locator('#profile').evaluate('e=>e.scrollWidth<=e.clientWidth+1'), (width,index)
         if width==390:
             page.screenshot(path=out/'web-mobile.png',full_page=True)
     assert not errors, errors

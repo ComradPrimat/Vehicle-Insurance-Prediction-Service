@@ -3,36 +3,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Отклик — автострахование</title>
-<link rel="preload" as="image" href="./static/coupe.webp">
+<link rel="preload" as="image" href="./static/alpine.webp">
+<link rel="preload" as="image" href="./static/coupe.webp?v=10">
 <link rel="preload" as="fetch" crossorigin href="./static/controls.json">
-<link rel="stylesheet" href="./static/style.css?v=8">
+<link rel="stylesheet" href="./static/style.css?v=10">
 <body>
 <header>
- <strong><svg viewBox="0 0 54 32" width="45" aria-hidden="true"><path d="M1 30 18 2h9L10 30zm14 0L32 2h9L24 30zm14 0L46 2h8L38 30z"/></svg>Отклик</strong>
- <span>Автострахование</span>
+ <strong>Отклик</strong>
  <button id="art" hidden disabled>Мой портрет</button>
- <button id="motion" aria-pressed="true" title="Включить или остановить анимацию">Ⅱ <span>Движение</span></button>
- <button id="about">О модели ↗</button>
+ <button id="about" class="info" aria-label="О модели" title="О модели">i</button>
 </header>
 <main>
- <form id="profile">
-  <div id="fields"></div>
-  <div class="tools">
-   <button type="reset">↺ Сбросить</button>
-   <button id="guide" type="button" aria-label="Справка по полям">О полях <span>?</span></button>
-  </div>
- </form>
  <section id="stage" aria-label="Прогноз модели">
   <div id="forecast">
    <output aria-live="polite" id="value">—</output>
-   <div>Вероятность отклика</div>
-   <small id="change"></small><button id="why" disabled>Почему такой прогноз? ↗</button>
+   <div>Вероятность отклика <button id="why" class="info" aria-label="Почему такой прогноз?" title="Почему такой прогноз?" disabled>i</button></div>
+   <small id="change"></small>
   </div>
   <div id="track">
    <canvas aria-hidden="true"></canvas>
-   <div id="road"></div>
    <div id="auto">
-    <img src="./static/coupe.webp" alt="Серебристое купе">
+    <img src="./static/coupe.webp?v=10" alt="Серебристое купе">
     <div id="paint" aria-hidden="true"></div>
     <div id="cabin" aria-hidden="true"><div class="driver"></div><div class="driver"></div></div>
     <div class="rim front" aria-hidden="true"></div>
@@ -43,22 +34,28 @@
     <div id="light"></div>
     <svg viewBox="0 0 1000 330" aria-hidden="true">
      <g id="chrome" fill="none" stroke="var(--metal)">
-      <path d="M324 245 L717 243 M342 250 L714 248" stroke-width="1.3"/>
-      <path d="M375 124 L632 114 L654 48" stroke-width="1"/>
-      <path d="M342 177 L715 169" stroke-width=".65"/>
-      <rect x="561" y="140" width="25" height="3" rx="1.5" fill="var(--metal)"/>
+      <path d="M318 238 L715 237 M342 233 L596 233" stroke-width="1.3"/>
+      <path d="M393 120 L605 117 L627 110 L648 46" stroke-width="1"/>
+      <path d="M300 169 L735 167" stroke-width=".65"/>
+      <rect x="588" y="129" width="35" height="10" rx="4"/>
      </g>
      <g id="protection" stroke="#89d9ff" stroke-width="2" fill="none">
-      <path d="M5 204Q71 128 293 111L466 32Q506 16 674 28L988 106Q1013 173 964 223"/>
+      <path d="M3 177Q71 120 280 98L454 38Q500 24 670 30L991 112Q1013 155 973 207"/>
      </g>
      <g id="scratch" stroke="#54301c" fill="none"><path d="M456 224l47-27m-38 32 56-34m-40 31 34-19"/></g>
-     <g id="shield" transform="translate(669 177)" fill="#f9f6ed" stroke="#1d1b17" stroke-width="2"><path d="M0 0l14 5v10q0 12-14 18-14-6-14-18V5Z"/><path d="m-7 15 5 5 9-10" fill="none"/></g>
+     <g id="shield" transform="translate(670 183)" fill="#f9f6ed" stroke="#1d1b17" stroke-width="2"><path d="M0 0l14 5v10q0 12-14 18-14-6-14-18V5Z"/><path d="m-7 15 5 5 9-10" fill="none"/></g>
     </svg>
    </div>
   </div>
-  <div id="instrument"><strong id="readout"></strong><span id="unit"></span></div>
-  <div id="scale"><i></i><div></div></div>
  </section>
+ <form id="profile">
+   <div class="tools">
+    <button type="reset" title="Сбросить" aria-label="Сбросить">↺</button>
+    <div id="tabs" role="tablist" aria-label="Параметры"></div>
+    <button id="guide" type="button" aria-label="Справка по полям" title="О полях">?</button>
+   </div>
+   <div id="fields"></div>
+ </form>
 </main>
 <dialog id="studio" aria-labelledby="posterTitle">
  <button id="exitStudio" aria-label="Закрыть">×</button>
@@ -90,9 +87,10 @@
  <h2>Что значит процент?</h2>
  <p>Это вероятность того, что клиент заинтересуется предложением автострахования. По ней нельзя судить об одобрении полиса.</p>
  <p>Измени возраст, страховку или другие поля. Модель пересчитает прогноз по всем десяти ответам. При первом открытии заполнен пример.</p>
+ <button id="motion" aria-pressed="true"></button>
  <p id="quality"></p>
  <a href="./api/model" target="_blank">Метрики ↗</a> · <a href="./docs" target="_blank">API ↗</a>
 </dialog>
-<dialog id="reasons"><button id="dismiss" aria-label="Закрыть">×</button><h2>Что повлияло</h2><div id="factors"></div></dialog><script src="./static/app.js?v=8"></script>
-<script src="./static/studio.js?v=8"></script>
+<dialog id="reasons"><button id="dismiss" aria-label="Закрыть">×</button><h2>Что повлияло</h2><div id="factors"></div></dialog><script src="./static/app.js?v=10"></script>
+<script src="./static/studio.js?v=10"></script>
 </body></html>

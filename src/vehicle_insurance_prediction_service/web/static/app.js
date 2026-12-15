@@ -1,10 +1,10 @@
 'use strict';
 const $ = s => document.querySelector(s);
-const form = $('#profile'), car = $('#auto'), canvas = $('canvas'), ctx = canvas.getContext('2d');
+const form = $('#profile'), car = $('#auto'), canvas = $('#track canvas'), ctx = canvas.getContext('2d');
 const sections = ['Водитель','Автомобиль','Полис'];
 const fields = [
   [['Age','Возраст',44], ['Gender','Пол','Male',['Male','Мужской'],['Female','Женский']],
-   ['Driving_License','Права',1,[0,'Нет'],[1,'Есть']], ['Region_Code','Код региона',28],
+   ['Driving_License','Права',1,[0,'Нет'],[1,'Есть']], ['Region_Code','Регион',28],
    ],
   [['Previously_Insured','Есть страховка',0,[0,'Нет'],[1,'Да']], ['Vehicle_Age','Возраст машины','1-2 Year',['< 1 Year','До года'],['1-2 Year','1–2 года'],['> 2 Years','Более 2 лет']],
    ['Vehicle_Damage','Повреждения','Yes',['No','Нет'],['Yes','Да']]],
@@ -13,7 +13,7 @@ const fields = [
 ];
 const initial = Object.fromEntries(fields.flat().map(([key,,v]) => [key,v]));
 let data = {...initial}, motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-let wave = 0, current = 0, target = 0, previous = null, sequence = 0, timer, controller, tween;
+let current = 0, target = 0, previous = null, sequence = 0, timer, controller, tween;
 const fmt = n => n.toFixed(2).replace('.',',');
 function animate(el, frames, duration=400) {
   if(motion) el.animate(frames,{duration,easing:'cubic-bezier(.2,.7,.2,1)'});
@@ -73,7 +73,7 @@ function numericControl(row,key,title,set){
   };
   sync();
 }
-let roadX=0;
+let selectedTab=0;
 const profiles=[...document.querySelectorAll('.driver')];
 let activeProfile=0, previousProfile=-1;
 function driver(){
@@ -111,23 +111,7 @@ function touch(key){
   car.classList.toggle('licensed',driving);
   car.classList.toggle('parked',!driving);
   car.dataset.age={'< 1 Year':'new','1-2 Year':'modern','> 2 Years':'classic'}[data.Vehicle_Age];
-  const readout={
-    Age:[data.Age,'Возраст'],
-    Gender:[data.Gender==='Male'?'Мужчина':'Женщина','За рулём'],
-    Region_Code:['№ '+data.Region_Code,'Регион'],
-    Previously_Insured:[data.Previously_Insured?'Есть':'Нет','Страховка'],
-    Vehicle_Age:[{'< 1 Year':'До года','1-2 Year':'1–2 года','> 2 Years':'Более 2 лет'}[data.Vehicle_Age],'Возраст авто'],
-    Driving_License:[driving?'В пути':'Стоянка','Режим сцены'],
-    Vehicle_Damage:[data.Vehicle_Damage==='Yes'?'Были':'Нет','Повреждения'],
-    Annual_Premium:[trim.name,'Отделка купе'],
-    Policy_Sales_Channel:['№ '+data.Policy_Sales_Channel,'Канал продаж'],
-    Vintage:[number(data.Vintage),'Дней с компанией']
-  };
-  const [val,unit]=readout[key]||[trim.name,'Отделка купе'];
-  $('#readout').textContent=val;
-  $('#unit').textContent=unit;
-  if(!$('#instrument').getAnimations().length)
-    animate($('#instrument'),[{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}]);
+  $('#finishName').textContent=trim.name;
   if(['Annual_Premium','Vehicle_Age','Vehicle_Damage','Previously_Insured'].includes(key)){
     const finish=$('#finish');
     if(!finish.getAnimations().length)animate(finish,[
@@ -142,8 +126,8 @@ function touch(key){
   }
   groupSummary();
   if(motion) impulse=1;
-  wave=1;
-  if(!motion && width)draw();
+
+
   car.classList.toggle('insured',data.Previously_Insured===1);
   car.classList.toggle('damaged',data.Vehicle_Damage==='Yes');
   if(key==='Region_Code'||key==='Policy_Sales_Channel'){
@@ -151,17 +135,51 @@ function touch(key){
     animate($('#light'),[{opacity:0},{opacity:.85,offset:.27},{opacity:0}],540);
   }
 }
+function switchTab(index,focus=false){
+  const active=$('#fields fieldset:not([hidden])');
+  const invalid=active?.querySelector(':invalid');
+  if(invalid && active.id!==('panel-'+index)){
+    invalid.reportValidity();
+    return;
+  }
+  selectedTab=index;
+  const buttons=$('#tabs').children;
+  for(let i=0;i<buttons.length;i++){
+    const show=i===index;
+    buttons[i].setAttribute('aria-selected',show);
+    buttons[i].tabIndex=show?0:-1;
+    $('#panel-'+i).hidden=!show;
+  }
+  $('#tabs').style.setProperty('--index',index);
+  if(focus)buttons[index].focus();
+  animate($('#panel-'+index),[{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],260);
+}
 function render(){
+  $('#tabs').replaceChildren();
   $('#fields').replaceChildren();
   fields.forEach((group,n)=>{
     const container=document.createElement('fieldset');
-    const legend=document.createElement('legend');
-    legend.textContent=sections[n];
-    container.append(legend);
+    container.id='panel-'+n;
+    container.hidden=true;
+    container.setAttribute('role','tabpanel');
+    container.setAttribute('aria-labelledby','tab-'+n);
+    const tab=document.createElement('button');
+    tab.id='tab-'+n;
+    tab.type='button';
+    tab.textContent=sections[n];
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls',container.id);
+    tab.onclick=()=>switchTab(n);
+    tab.onkeydown=e=>{
+      const next={ArrowLeft:(n+2)%3,ArrowRight:(n+1)%3,Home:0,End:2}[e.key];
+      if(next!==undefined){e.preventDefault();switchTab(next,true)}
+    };
+    $('#tabs').append(tab);
     $('#fields').append(container);
     for(const [key,title,,...opts] of group){
       const row=document.createElement('div');
       row.className='field';
+      row.dataset.key=key;
       container.append(row);
       function set(v){
         data[key]=v;
@@ -175,22 +193,25 @@ function render(){
         select.onchange=()=>set(Number(select.value));
       }else if(!opts.length){
         numericControl(row,key,title,set);
-      }else if(opts.length===2){
-        row.classList.add('choice');
-        row.setAttribute('role','group');
-        row.setAttribute('aria-label',title);
-        row.innerHTML='<span>'+title+'</span>';
-        for(const [v,t] of opts){
-          const b=document.createElement('button');
-          b.type='button'; b.name=key; b.textContent=t;
-          b.setAttribute('aria-pressed',v===data[key]);
-          b.onclick=()=>{
-            row.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));
-            animate(b,[{transform:'scale(.88)'},{transform:'scale(1)'}]);
-            set(v);
-          };
-          row.append(b);
+        if(key==='Annual_Premium'){
+          const trim=document.createElement('span');
+          trim.id='finishName';
+          row.append(trim);
         }
+      }else if(opts.length===2 && key!=='Gender'){
+        const b=document.createElement('button');
+        b.type='button'; b.name=key;
+        b.setAttribute('role','switch');
+        b.setAttribute('aria-label',title);
+        b.innerHTML='<span>'+title+'</span><i></i>';
+        const on=opts[1][0];
+        b.setAttribute('aria-checked',data[key]===on);
+        b.onclick=()=>{
+          const checked=data[key]!==on;
+          b.setAttribute('aria-checked',checked);
+          set(checked?on:opts[0][0]);
+        };
+        row.append(b);
       }else{
         row.innerHTML='<label>'+title+'<select name="'+key+'"></select></label>';
         const select=row.querySelector('select');
@@ -199,12 +220,13 @@ function render(){
       }
     }
   });
+  switchTab(selectedTab);
   touch();
 }
 function show(v){
   current=v;
   $('#value').textContent=fmt(v*100)+'%';
-  $('#scale i').style.left=v*100+'%';
+
 }
 function predict(){
   const id=++sequence;
@@ -213,7 +235,7 @@ function predict(){
   cancelAnimationFrame(tween);
   $('#why').disabled=true;
   $('#art').disabled=true;
-  $('#scale i').hidden=true;
+
   $('#change').textContent='Обновляем…';
   if(!form.checkValidity()){
     $('#change').textContent='Проверь значения полей';
@@ -231,7 +253,7 @@ function predict(){
       previous=target;
       $('#why').disabled=false;
       $('#art').disabled=false;
-      $('#scale i').hidden=false;
+
       const from=current,start=performance.now();
       function update(t){
         const k=motion?Math.min(1,Math.max(0,(t-start)/650)):1;
@@ -306,43 +328,30 @@ $('#close').onclick=()=>$('#info').close();
 $('#guide').onclick=()=>$('#help').showModal();
 $('#help .exit').onclick=()=>$('#help').close();
 form.onsubmit=e=>e.preventDefault();
-form.onreset=e=>{e.preventDefault();data={...initial};previous=null;render();predict()};
+form.onreset=e=>{e.preventDefault();data={...initial};previous=null;selectedTab=0;render();predict()};
 function loadQuality(){
   fetch('./api/model').then(r=>r.json()).then(m=>{
   if(m.holdout)$('#quality').textContent='CatBoost '+m.model_version+' · ROC AUC '+m.holdout.roc_auc.toFixed(4)+' · проверка на '+m.holdout_rows.toLocaleString('ru')+' строках.';
 }).catch(()=>{});
 }
 
-// Streamlines follow the coupe's profile, in fractions of its bounding box.
-const roof=[[-.1,.59],[0,.55],[.09,.405],[.2,.34],[.31,.32],[.48,.075],[.57,.064],[.72,.09],[.91,.26],[1,.34],[1.2,.53]];
-function contour(x){
-  const j=roof.findIndex(([u])=>u>x);
-  if(j<=0)return .55;
-  const [x0,y0]=roof[j-1], [x1,y1]=roof[j];
-  const u=(x-x0)/(x1-x0);
-  return y0+(y1-y0)*(u*u*(3-2*u)*.42+.58*u);
-}
+// Glints stay on the lake, independent of the vehicle and dashboard.
 const wheels=document.querySelectorAll('.rim');
-let width,height,left,carTop,cw,ch,phase=0,last=0,frame;
-let offset=0, velocity=0, impulse=0, angle=0;
+let width,height,phase=0,last=0,frame;
+let offset=0,velocity=0,impulse=0;
 function roll(dt){
-  // Damped longitudinal motion coupled to air speed and wheel travel.
   const t=dt/1000;
-  const moving=data.Driving_License===1;
-  const goal=moving ? -.035*impulse+.003*Math.sin(phase*2) : .028;
-  const speed=moving ? .10+.32*wave+data.Vintage/2600 : 0;
-  roadX=(roadX+speed*t*88)%16;
-  $('#road').style.backgroundPosition=roadX+'cqw 55%';
-  velocity+=(100*(goal-offset)-17*velocity)*t;
+  const goal=data.Driving_License ? -.017*impulse : .014;
+  velocity+=(110*(goal-offset)-18*velocity)*t;
   offset+=velocity*t;
-  impulse*=Math.exp(-t*3.4);
-  angle=(angle+(velocity-speed)*t/.08)%(2*Math.PI);
+  impulse*=Math.exp(-t*3);
   car.style.transform='translateX('+offset*100+'%)';
-  for(const wheel of wheels)wheel.style.transform='rotate('+angle+'rad)';
+  // Wheel rotation follows the actual distance travelled on the tarmac.
+  for(const wheel of wheels)wheel.style.transform='rotate('+(offset/.08)+'rad)';
 }
 function resize(){
-  const box=canvas.getBoundingClientRect(),c=car.getBoundingClientRect();
-  width=box.width;height=box.height;left=c.left-box.left-offset*c.width;carTop=c.top-box.top;cw=c.width;ch=c.height;
+  width=canvas.clientWidth;
+  height=canvas.clientHeight;
   const ratio=Math.min(devicePixelRatio,2);
   canvas.width=width*ratio;canvas.height=height*ratio;
   ctx.setTransform(ratio,0,0,ratio,0,0);
@@ -350,39 +359,26 @@ function resize(){
 }
 function draw(){
   ctx.clearRect(0,0,width,height);
-  for(let i=0;i<52;i++){
-    const below=i>=44,d=below?(i-44)/8:i/44;
-    ctx.beginPath();
-    for(let j=0;j<=120;j++){
-      const x=width*j/120,u=(x-left)/cw-offset;
-      const ripple=Math.sin(8*u-phase*2+i*.32)*(.009+wave*.03);
-      const spread=d*d*(.21+data.Age/340);
-      const level=below?.81+d*.13:contour(u)-spread;
-      const y=carTop+ch*(level+ripple+Math.sin(4*u-phase+i*.17)*d*.032);
-      ctx.lineTo(x,y);
-    }
-    ctx.lineWidth=.65+wave*.45;
-    ctx.strokeStyle='rgba(142,185,236,'+(.32-.26*d)+')';
-    ctx.stroke();
-    ctx.setLineDash([18+i%6*9,170+i*3]);
-    ctx.lineDashOffset=-phase*(130+i%6*22)-i*37;
-    ctx.strokeStyle='rgba(191,222,255,'+(.46-.32*d)+')';
-    ctx.stroke();ctx.setLineDash([]);
+  for(let i=1;i<120;i++){
+    const depth=(i*.618034)%1;
+    const x=width*((i*.3571)%1)+Math.sin(phase*.5+i)*7;
+    const opacity=.14*Math.pow((1+Math.sin(phase*1.2+i*5.4))/2,3);
+    ctx.fillStyle='rgba(204,224,250,'+opacity+')';
+    ctx.fillRect(x,depth*height,3+depth*14,.4+depth*.45);
   }
 }
 function tick(now){
   const dt=Math.min(50,now-last);
   if(dt>24){
-    roll(dt);
-    last=now;wave*=Math.exp(-dt/450);
-    phase+=dt*(data.Driving_License ? .00036+current*.00065+wave*.002 : .00004);
+    roll(dt);last=now;
+    phase+=dt*.001;
     draw();
   }
   if(motion)frame=requestAnimationFrame(tick);
 }
 function setMotion(){
   cancelAnimationFrame(frame);
-  $('#motion').innerHTML=(motion?'Ⅱ':'▷')+' <span>Движение</span>';
+  $('#motion').textContent=motion?'Остановить анимацию':'Включить анимацию';
   $('#motion').setAttribute('aria-pressed',motion);
   document.body.classList.toggle('still',!motion);
   if(motion)frame=requestAnimationFrame(tick);
@@ -392,7 +388,6 @@ function setMotion(){
   }
 }
 $('#motion').onclick=()=>{motion=!motion;setMotion()};
-$('#scale div').innerHTML=Array.from({length:11},(_,i)=>'<span>'+i*10+'</span>').join('');
 new ResizeObserver(resize).observe(canvas);
 async function start(){
   const res=await fetch('./static/controls.json');
