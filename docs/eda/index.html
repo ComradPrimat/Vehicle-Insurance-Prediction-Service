@@ -1,0 +1,562 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Отклик на предложение автострахования · EDA</title>
+<style>
+*{box-sizing:border-box} body{background:#f6f5ef;color:#122f2e;font:16px/1.55 system-ui;margin:0}
+main{max-width:1140px;padding:32px 4vw 70px;margin:auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1.13}
+h1{font-size:clamp(37px,6vw,68px);max-width:760px;margin:32px 0 20px}
+h2{font-size:clamp(27px,4vw,40px);margin:58px 0 18px}
+h3{margin:0;font-size:24px} p,li{max-width:80ch} li{margin-bottom:10px}
+small,nav,summary,.head{color:#42665e} small,nav{font:13px/2 monospace}
+nav{border-bottom:1px solid #91aaa3;padding:6px 0} nav a{color:inherit;margin-right:12px}
+strong{display:block;font-size:clamp(24px,3.4vw,42px);letter-spacing:-.035em;font-weight:550}
+.grid,.stats{display:grid;gap:16px;align-items:start}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr))}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));margin:34px 0 20px}
+.track{height:24px;background:#d4ded9;overflow:hidden}
+.track span{display:block;height:100%;background:#117e69}
+article{background:#fffef9;padding:22px;border-top:2px solid #126955;break-inside:avoid}
+.row{display:grid;grid-template-columns:1.35fr 1fr .9fr .9fr;position:relative;
+text-align:right;font:14px/1.5 system-ui;font-variant-numeric:tabular-nums;
+border-bottom:1px solid #dbe4df;padding:10px 0}
+.row span:first-child,th:first-child{text-align:left} .row i{position:absolute;bottom:0;height:3px;background:#15836a}
+.row b{color:#10745f;font-weight:600}.head{font-size:12px;margin-top:8px}
+summary{cursor:pointer;padding:10px 0}summary:hover{color:#1d302b}
+.scroll{overflow:auto}table{border-spacing:2px;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px;text-align:center;white-space:nowrap}th{font-weight:550}
+th:first-child{position:sticky;left:0;background:#f6f5ef}code{overflow-wrap:anywhere}
+@media(max-width:500px){article{padding:12px}.row{font-size:12px}.head{font-size:11px}.stats{grid-template-columns:1fr 1fr;font-size:14px}th,td{font-size:12px;padding:6px}}
+</style></head><body><main>
+<nav>KAGGLE / S4E7 &nbsp; <a href="#dist">Распределения</a><a href="#corr">Корреляции</a><a href="#checks">Качество данных</a></nav>
+<h1>Кто откликается на предложение автострахования?</h1>
+<p>Весь обучающий пул до случайного отбора. Последние 1 000 000 строк зарезервированы для итоговой проверки и исключены из анализа.</p>
+<div class="stats"><div>Строк<strong>10 504 798</strong></div><div>Откликнулись<strong>1 292 352</strong></div>
+<div>Доля откликов<strong>12,30%</strong></div><div>Пропусков<strong>0</strong></div></div>
+<div class="track"><span style="width:12.30249%"></span></div>
+<p>Зелёным показана доля откликнувшихся. Остальные 9 212 446 клиентов не откликнулись.
+Если всегда отвечать «нет», точность составит 87,70%. Для оценки вероятностей полезнее сравнивать Log Loss и Brier score.</p>
+<h2>Где различия заметнее</h2><ul><li><b>Уже есть страховка.</b> В группе «Нет» откликнулись
+        22,85% клиентов, в группе «Да» —
+        0,06%.</li><li><b>Повреждения автомобиля.</b> В группе «Да» откликнулись
+        24,06% клиентов, в группе «Нет» —
+        0,42%.</li><li><b>Возраст клиента.</b> В группе «35–39» откликнулись
+        22,26% клиентов, в группе «20–24» —
+        3,17%.</li><li><b>Премия.</b> Значение 2 630 встречается у 18,36%
+            клиентов. Стоит отдельно проверить, улучшит ли прогноз индикатор этой суммы.</li></ul>
+<p>Это наблюдаемые связи в данных Kaggle. Они не позволяют установить причину поведения конкретного человека.</p>
+<h2 id="dist">Распределения</h2>
+<p>Полоса показывает долю группы во всём обучающем пуле. Последний столбец — процент откликнувшихся внутри группы. Регионы и каналы отсортированы по числу клиентов. Для малых групп оценка нестабильна.</p>
+<div class="grid"><article><h3>Уже есть страховка</h3><small>Previously_Insured</small><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>Нет</span>
+            <span>5 641 444</span><span>53,70%</span><b>22,85%</b>
+            <i style="width:53.70350%"></i></div><div class="row"><span>Да</span>
+            <span>4 863 354</span><span>46,30%</span><b>0,06%</b>
+            <i style="width:46.29650%"></i></div></article><article><h3>Повреждения автомобиля</h3><small>Vehicle_Damage</small><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>Нет</span>
+            <span>5 224 019</span><span>49,73%</span><b>0,42%</b>
+            <i style="width:49.72984%"></i></div><div class="row"><span>Да</span>
+            <span>5 280 779</span><span>50,27%</span><b>24,06%</b>
+            <i style="width:50.27016%"></i></div></article><article><h3>Возраст автомобиля</h3><small>Vehicle_Age</small><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>&lt; 1 года</span>
+            <span>4 605 794</span><span>43,84%</span><b>4,14%</b>
+            <i style="width:43.84467%"></i></div><div class="row"><span>1–2 года</span>
+            <span>5 462 483</span><span>52,00%</span><b>17,78%</b>
+            <i style="width:51.99989%"></i></div><div class="row"><span>&gt; 2 лет</span>
+            <span>436 521</span><span>4,16%</span><b>29,91%</b>
+            <i style="width:4.15544%"></i></div></article><article><h3>Возраст клиента</h3><small>Age</small><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>20–24</span>
+            <span>2 650 753</span><span>25,23%</span><b>3,17%</b>
+            <i style="width:25.23374%"></i></div><div class="row"><span>25–29</span>
+            <span>1 659 659</span><span>15,80%</span><b>4,70%</b>
+            <i style="width:15.79906%"></i></div><div class="row"><span>30–34</span>
+            <span>716 865</span><span>6,82%</span><b>18,36%</b>
+            <i style="width:6.82417%"></i></div><div class="row"><span>35–39</span>
+            <span>774 934</span><span>7,38%</span><b>22,26%</b>
+            <i style="width:7.37695%"></i></div><div class="row"><span>40–44</span>
+            <span>1 132 781</span><span>10,78%</span><b>21,66%</b>
+            <i style="width:10.78346%"></i></div><div class="row"><span>45–49</span>
+            <span>1 067 136</span><span>10,16%</span><b>21,71%</b>
+            <i style="width:10.15856%"></i></div><div class="row"><span>50–54</span>
+            <span>787 637</span><span>7,50%</span><b>18,85%</b>
+            <i style="width:7.49788%"></i></div><div class="row"><span>55–59</span>
+            <span>561 333</span><span>5,34%</span><b>15,86%</b>
+            <i style="width:5.34359%"></i></div><div class="row"><span>60–64</span>
+            <span>441 542</span><span>4,20%</span><b>12,36%</b>
+            <i style="width:4.20324%"></i></div><div class="row"><span>65–69</span>
+            <span>364 028</span><span>3,47%</span><b>9,80%</b>
+            <i style="width:3.46535%"></i></div><details><summary>Ещё 3 групп</summary><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>70–74</span>
+            <span>218 085</span><span>2,08%</span><b>7,15%</b>
+            <i style="width:2.07605%"></i></div><div class="row"><span>75–79</span>
+            <span>117 552</span><span>1,12%</span><b>4,61%</b>
+            <i style="width:1.11903%"></i></div><div class="row"><span>≥ 80</span>
+            <span>12 493</span><span>0,12%</span><b>4,51%</b>
+            <i style="width:0.11893%"></i></div></details></article><article><h3>Годовая премия</h3><small>Annual_Premium</small><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>2 630</span>
+            <span>1 929 139</span><span>18,36%</span><b>12,80%</b>
+            <i style="width:18.36436%"></i></div><div class="row"><span>2 631–9 999</span>
+            <span>326</span><span>0,00%</span><b>17,79%</b>
+            <i style="width:0.00310%"></i></div><div class="row"><span>10 000–19 999</span>
+            <span>29 842</span><span>0,28%</span><b>7,30%</b>
+            <i style="width:0.28408%"></i></div><div class="row"><span>20 000–29 999</span>
+            <span>2 533 576</span><span>24,12%</span><b>9,29%</b>
+            <i style="width:24.11827%"></i></div><div class="row"><span>30 000–39 999</span>
+            <span>3 520 590</span><span>33,51%</span><b>11,85%</b>
+            <i style="width:33.51411%"></i></div><div class="row"><span>40 000–49 999</span>
+            <span>1 584 950</span><span>15,09%</span><b>15,63%</b>
+            <i style="width:15.08787%"></i></div><div class="row"><span>50 000–59 999</span>
+            <span>652 482</span><span>6,21%</span><b>15,89%</b>
+            <i style="width:6.21128%"></i></div><div class="row"><span>60 000–79 999</span>
+            <span>239 786</span><span>2,28%</span><b>15,49%</b>
+            <i style="width:2.28263%"></i></div><div class="row"><span>80 000–99 999</span>
+            <span>11 996</span><span>0,11%</span><b>13,86%</b>
+            <i style="width:0.11420%"></i></div><div class="row"><span>≥ 100 000</span>
+            <span>2 111</span><span>0,02%</span><b>19,99%</b>
+            <i style="width:0.02010%"></i></div></article><article><h3>Дней с компанией</h3><small>Vintage</small><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>&lt; 30</span>
+            <span>476 000</span><span>4,53%</span><b>12,25%</b>
+            <i style="width:4.53126%"></i></div><div class="row"><span>30–59</span>
+            <span>788 340</span><span>7,50%</span><b>15,51%</b>
+            <i style="width:7.50457%"></i></div><div class="row"><span>60–89</span>
+            <span>995 415</span><span>9,48%</span><b>11,12%</b>
+            <i style="width:9.47581%"></i></div><div class="row"><span>90–119</span>
+            <span>1 249 523</span><span>11,89%</span><b>10,34%</b>
+            <i style="width:11.89478%"></i></div><div class="row"><span>120–149</span>
+            <span>1 124 583</span><span>10,71%</span><b>14,63%</b>
+            <i style="width:10.70542%"></i></div><div class="row"><span>150–179</span>
+            <span>1 055 588</span><span>10,05%</span><b>12,13%</b>
+            <i style="width:10.04863%"></i></div><div class="row"><span>180–209</span>
+            <span>1 233 046</span><span>11,74%</span><b>13,61%</b>
+            <i style="width:11.73793%"></i></div><div class="row"><span>210–239</span>
+            <span>1 170 640</span><span>11,14%</span><b>12,78%</b>
+            <i style="width:11.14386%"></i></div><div class="row"><span>240–269</span>
+            <span>1 283 281</span><span>12,22%</span><b>11,01%</b>
+            <i style="width:12.21614%"></i></div><div class="row"><span>≥ 270</span>
+            <span>1 128 382</span><span>10,74%</span><b>10,70%</b>
+            <i style="width:10.74159%"></i></div></article><article><h3>Пол</h3><small>Gender</small><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>Женский</span>
+            <span>4 817 986</span><span>45,86%</span><b>10,33%</b>
+            <i style="width:45.86462%"></i></div><div class="row"><span>Мужской</span>
+            <span>5 686 812</span><span>54,14%</span><b>13,97%</b>
+            <i style="width:54.13538%"></i></div></article><article><h3>Права</h3><small>Driving_License</small><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>Нет</span>
+            <span>20 805</span><span>0,20%</span><b>5,46%</b>
+            <i style="width:0.19805%"></i></div><div class="row"><span>Есть</span>
+            <span>10 483 993</span><span>99,80%</span><b>12,32%</b>
+            <i style="width:99.80195%"></i></div></article><article><h3>Регион</h3><small>Region_Code</small><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>28</span>
+            <span>3 150 764</span><span>29,99%</span><b>19,18%</b>
+            <i style="width:29.99357%"></i></div><div class="row"><span>8</span>
+            <span>932 185</span><span>8,87%</span><b>8,78%</b>
+            <i style="width:8.87390%"></i></div><div class="row"><span>46</span>
+            <span>527 921</span><span>5,03%</span><b>9,62%</b>
+            <i style="width:5.02552%"></i></div><div class="row"><span>41</span>
+            <span>508 979</span><span>4,85%</span><b>11,41%</b>
+            <i style="width:4.84521%"></i></div><div class="row"><span>15</span>
+            <span>368 834</span><span>3,51%</span><b>6,72%</b>
+            <i style="width:3.51110%"></i></div><div class="row"><span>30</span>
+            <span>335 220</span><span>3,19%</span><b>6,96%</b>
+            <i style="width:3.19111%"></i></div><div class="row"><span>29</span>
+            <span>308 722</span><span>2,94%</span><b>11,69%</b>
+            <i style="width:2.93887%"></i></div><div class="row"><span>50</span>
+            <span>276 064</span><span>2,63%</span><b>6,43%</b>
+            <i style="width:2.62798%"></i></div><div class="row"><span>11</span>
+            <span>254 092</span><span>2,42%</span><b>10,80%</b>
+            <i style="width:2.41882%"></i></div><div class="row"><span>36</span>
+            <span>239 166</span><span>2,28%</span><b>7,79%</b>
+            <i style="width:2.27673%"></i></div><details><summary>Ещё 43 групп</summary><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>3</span>
+            <span>225 045</span><span>2,14%</span><b>12,70%</b>
+            <i style="width:2.14231%"></i></div><div class="row"><span>33</span>
+            <span>212 301</span><span>2,02%</span><b>9,57%</b>
+            <i style="width:2.02099%"></i></div><div class="row"><span>47</span>
+            <span>209 329</span><span>1,99%</span><b>8,31%</b>
+            <i style="width:1.99270%"></i></div><div class="row"><span>35</span>
+            <span>182 475</span><span>1,74%</span><b>12,13%</b>
+            <i style="width:1.73706%"></i></div><div class="row"><span>6</span>
+            <span>165 299</span><span>1,57%</span><b>6,79%</b>
+            <i style="width:1.57356%"></i></div><div class="row"><span>45</span>
+            <span>145 364</span><span>1,38%</span><b>10,76%</b>
+            <i style="width:1.38379%"></i></div><div class="row"><span>37</span>
+            <span>145 207</span><span>1,38%</span><b>7,67%</b>
+            <i style="width:1.38229%"></i></div><div class="row"><span>18</span>
+            <span>135 566</span><span>1,29%</span><b>13,02%</b>
+            <i style="width:1.29052%"></i></div><div class="row"><span>39</span>
+            <span>126 165</span><span>1,20%</span><b>12,17%</b>
+            <i style="width:1.20102%"></i></div><div class="row"><span>14</span>
+            <span>122 978</span><span>1,17%</span><b>8,53%</b>
+            <i style="width:1.17068%"></i></div><div class="row"><span>21</span>
+            <span>115 972</span><span>1,10%</span><b>7,01%</b>
+            <i style="width:1.10399%"></i></div><div class="row"><span>10</span>
+            <span>115 164</span><span>1,10%</span><b>5,85%</b>
+            <i style="width:1.09630%"></i></div><div class="row"><span>2</span>
+            <span>107 660</span><span>1,02%</span><b>7,12%</b>
+            <i style="width:1.02487%"></i></div><div class="row"><span>48</span>
+            <span>104 297</span><span>0,99%</span><b>9,33%</b>
+            <i style="width:0.99285%"></i></div><div class="row"><span>13</span>
+            <span>99 355</span><span>0,95%</span><b>8,87%</b>
+            <i style="width:0.94581%"></i></div><div class="row"><span>9</span>
+            <span>85 274</span><span>0,81%</span><b>8,07%</b>
+            <i style="width:0.81176%"></i></div><div class="row"><span>7</span>
+            <span>84 219</span><span>0,80%</span><b>12,71%</b>
+            <i style="width:0.80172%"></i></div><div class="row"><span>12</span>
+            <span>84 139</span><span>0,80%</span><b>10,03%</b>
+            <i style="width:0.80096%"></i></div><div class="row"><span>27</span>
+            <span>72 057</span><span>0,69%</span><b>7,14%</b>
+            <i style="width:0.68594%"></i></div><div class="row"><span>32</span>
+            <span>71 921</span><span>0,68%</span><b>8,42%</b>
+            <i style="width:0.68465%"></i></div><div class="row"><span>43</span>
+            <span>69 264</span><span>0,66%</span><b>9,09%</b>
+            <i style="width:0.65936%"></i></div><div class="row"><span>17</span>
+            <span>68 146</span><span>0,65%</span><b>7,26%</b>
+            <i style="width:0.64871%"></i></div><div class="row"><span>26</span>
+            <span>65 051</span><span>0,62%</span><b>7,09%</b>
+            <i style="width:0.61925%"></i></div><div class="row"><span>25</span>
+            <span>64 374</span><span>0,61%</span><b>4,32%</b>
+            <i style="width:0.61281%"></i></div><div class="row"><span>24</span>
+            <span>63 252</span><span>0,60%</span><b>14,53%</b>
+            <i style="width:0.60212%"></i></div><div class="row"><span>38</span>
+            <span>55 336</span><span>0,53%</span><b>19,09%</b>
+            <i style="width:0.52677%"></i></div><div class="row"><span>0</span>
+            <span>54 096</span><span>0,51%</span><b>7,51%</b>
+            <i style="width:0.51496%"></i></div><div class="row"><span>20</span>
+            <span>53 805</span><span>0,51%</span><b>10,92%</b>
+            <i style="width:0.51219%"></i></div><div class="row"><span>31</span>
+            <span>53 438</span><span>0,51%</span><b>9,90%</b>
+            <i style="width:0.50870%"></i></div><div class="row"><span>16</span>
+            <span>50 144</span><span>0,48%</span><b>6,69%</b>
+            <i style="width:0.47734%"></i></div><div class="row"><span>23</span>
+            <span>49 806</span><span>0,47%</span><b>15,53%</b>
+            <i style="width:0.47413%"></i></div><div class="row"><span>4</span>
+            <span>47 984</span><span>0,46%</span><b>15,76%</b>
+            <i style="width:0.45678%"></i></div><div class="row"><span>49</span>
+            <span>46 366</span><span>0,44%</span><b>7,30%</b>
+            <i style="width:0.44138%"></i></div><div class="row"><span>34</span>
+            <span>44 404</span><span>0,42%</span><b>7,19%</b>
+            <i style="width:0.42270%"></i></div><div class="row"><span>19</span>
+            <span>40 374</span><span>0,38%</span><b>16,72%</b>
+            <i style="width:0.38434%"></i></div><div class="row"><span>5</span>
+            <span>33 716</span><span>0,32%</span><b>11,18%</b>
+            <i style="width:0.32096%"></i></div><div class="row"><span>22</span>
+            <span>33 711</span><span>0,32%</span><b>6,09%</b>
+            <i style="width:0.32091%"></i></div><div class="row"><span>40</span>
+            <span>32 749</span><span>0,31%</span><b>12,17%</b>
+            <i style="width:0.31175%"></i></div><div class="row"><span>1</span>
+            <span>31 028</span><span>0,30%</span><b>10,33%</b>
+            <i style="width:0.29537%"></i></div><div class="row"><span>44</span>
+            <span>18 589</span><span>0,18%</span><b>2,97%</b>
+            <i style="width:0.17696%"></i></div><div class="row"><span>42</span>
+            <span>12 573</span><span>0,12%</span><b>8,75%</b>
+            <i style="width:0.11969%"></i></div><div class="row"><span>52</span>
+            <span>3 155</span><span>0,03%</span><b>11,28%</b>
+            <i style="width:0.03003%"></i></div><div class="row"><span>51</span>
+            <span>1 703</span><span>0,02%</span><b>18,61%</b>
+            <i style="width:0.01621%"></i></div></details></article><article><h3>Канал продаж</h3><small>Policy_Sales_Channel</small><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>152</span>
+            <span>3 804 105</span><span>36,21%</span><b>2,62%</b>
+            <i style="width:36.21302%"></i></div><div class="row"><span>26</span>
+            <span>2 222 020</span><span>21,15%</span><b>20,78%</b>
+            <i style="width:21.15243%"></i></div><div class="row"><span>124</span>
+            <span>2 067 342</span><span>19,68%</span><b>19,26%</b>
+            <i style="width:19.67998%"></i></div><div class="row"><span>160</span>
+            <span>584 816</span><span>5,57%</span><b>2,07%</b>
+            <i style="width:5.56713%"></i></div><div class="row"><span>156</span>
+            <span>289 345</span><span>2,75%</span><b>20,52%</b>
+            <i style="width:2.75441%"></i></div><div class="row"><span>122</span>
+            <span>259 369</span><span>2,47%</span><b>17,15%</b>
+            <i style="width:2.46905%"></i></div><div class="row"><span>157</span>
+            <span>183 225</span><span>1,74%</span><b>26,02%</b>
+            <i style="width:1.74420%"></i></div><div class="row"><span>154</span>
+            <span>155 215</span><span>1,48%</span><b>25,00%</b>
+            <i style="width:1.47756%"></i></div><div class="row"><span>151</span>
+            <span>101 974</span><span>0,97%</span><b>2,90%</b>
+            <i style="width:0.97074%"></i></div><div class="row"><span>163</span>
+            <span>77 688</span><span>0,74%</span><b>30,77%</b>
+            <i style="width:0.73955%"></i></div><details><summary>Ещё 142 групп</summary><div class="row head"><span>Группа</span><span>Клиентов</span><span>Доля</span><span>Отклик</span></div><div class="row"><span>25</span>
+            <span>50 952</span><span>0,49%</span><b>19,67%</b>
+            <i style="width:0.48504%"></i></div><div class="row"><span>13</span>
+            <span>49 679</span><span>0,47%</span><b>14,21%</b>
+            <i style="width:0.47292%"></i></div><div class="row"><span>7</span>
+            <span>40 546</span><span>0,39%</span><b>11,43%</b>
+            <i style="width:0.38598%"></i></div><div class="row"><span>8</span>
+            <span>37 815</span><span>0,36%</span><b>8,40%</b>
+            <i style="width:0.35998%"></i></div><div class="row"><span>30</span>
+            <span>35 444</span><span>0,34%</span><b>11,16%</b>
+            <i style="width:0.33741%"></i></div><div class="row"><span>55</span>
+            <span>35 023</span><span>0,33%</span><b>15,09%</b>
+            <i style="width:0.33340%"></i></div><div class="row"><span>155</span>
+            <span>31 080</span><span>0,30%</span><b>31,71%</b>
+            <i style="width:0.29586%"></i></div><div class="row"><span>1</span>
+            <span>30 157</span><span>0,29%</span><b>2,47%</b>
+            <i style="width:0.28708%"></i></div><div class="row"><span>11</span>
+            <span>30 019</span><span>0,29%</span><b>9,02%</b>
+            <i style="width:0.28576%"></i></div><div class="row"><span>52</span>
+            <span>28 582</span><span>0,27%</span><b>10,38%</b>
+            <i style="width:0.27209%"></i></div><div class="row"><span>125</span>
+            <span>27 634</span><span>0,26%</span><b>12,42%</b>
+            <i style="width:0.26306%"></i></div><div class="row"><span>29</span>
+            <span>21 671</span><span>0,21%</span><b>12,37%</b>
+            <i style="width:0.20630%"></i></div><div class="row"><span>15</span>
+            <span>20 186</span><span>0,19%</span><b>8,76%</b>
+            <i style="width:0.19216%"></i></div><div class="row"><span>24</span>
+            <span>19 970</span><span>0,19%</span><b>13,51%</b>
+            <i style="width:0.19010%"></i></div><div class="row"><span>12</span>
+            <span>19 468</span><span>0,19%</span><b>16,29%</b>
+            <i style="width:0.18532%"></i></div><div class="row"><span>120</span>
+            <span>18 621</span><span>0,18%</span><b>8,52%</b>
+            <i style="width:0.17726%"></i></div><div class="row"><span>31</span>
+            <span>16 546</span><span>0,16%</span><b>26,06%</b>
+            <i style="width:0.15751%"></i></div><div class="row"><span>61</span>
+            <span>15 854</span><span>0,15%</span><b>9,44%</b>
+            <i style="width:0.15092%"></i></div><div class="row"><span>14</span>
+            <span>15 303</span><span>0,15%</span><b>10,36%</b>
+            <i style="width:0.14568%"></i></div><div class="row"><span>153</span>
+            <span>15 055</span><span>0,14%</span><b>5,64%</b>
+            <i style="width:0.14332%"></i></div><div class="row"><span>60</span>
+            <span>13 487</span><span>0,13%</span><b>9,82%</b>
+            <i style="width:0.12839%"></i></div><div class="row"><span>158</span>
+            <span>13 313</span><span>0,13%</span><b>26,70%</b>
+            <i style="width:0.12673%"></i></div><div class="row"><span>3</span>
+            <span>12 836</span><span>0,12%</span><b>30,32%</b>
+            <i style="width:0.12219%"></i></div><div class="row"><span>16</span>
+            <span>12 623</span><span>0,12%</span><b>8,22%</b>
+            <i style="width:0.12016%"></i></div><div class="row"><span>4</span>
+            <span>12 093</span><span>0,12%</span><b>19,75%</b>
+            <i style="width:0.11512%"></i></div><div class="row"><span>23</span>
+            <span>11 002</span><span>0,10%</span><b>13,13%</b>
+            <i style="width:0.10473%"></i></div><div class="row"><span>22</span>
+            <span>8 145</span><span>0,08%</span><b>5,67%</b>
+            <i style="width:0.07754%"></i></div><div class="row"><span>150</span>
+            <span>7 535</span><span>0,07%</span><b>24,75%</b>
+            <i style="width:0.07173%"></i></div><div class="row"><span>10</span>
+            <span>6 134</span><span>0,06%</span><b>19,04%</b>
+            <i style="width:0.05839%"></i></div><div class="row"><span>19</span>
+            <span>5 324</span><span>0,05%</span><b>7,21%</b>
+            <i style="width:0.05068%"></i></div><div class="row"><span>9</span>
+            <span>4 966</span><span>0,05%</span><b>9,20%</b>
+            <i style="width:0.04727%"></i></div><div class="row"><span>147</span>
+            <span>4 432</span><span>0,04%</span><b>18,86%</b>
+            <i style="width:0.04219%"></i></div><div class="row"><span>136</span>
+            <span>4 379</span><span>0,04%</span><b>21,58%</b>
+            <i style="width:0.04169%"></i></div><div class="row"><span>109</span>
+            <span>4 340</span><span>0,04%</span><b>12,21%</b>
+            <i style="width:0.04131%"></i></div><div class="row"><span>145</span>
+            <span>4 196</span><span>0,04%</span><b>11,75%</b>
+            <i style="width:0.03994%"></i></div><div class="row"><span>18</span>
+            <span>3 947</span><span>0,04%</span><b>3,60%</b>
+            <i style="width:0.03757%"></i></div><div class="row"><span>116</span>
+            <span>3 873</span><span>0,04%</span><b>11,28%</b>
+            <i style="width:0.03687%"></i></div><div class="row"><span>37</span>
+            <span>3 473</span><span>0,03%</span><b>10,62%</b>
+            <i style="width:0.03306%"></i></div><div class="row"><span>91</span>
+            <span>3 364</span><span>0,03%</span><b>23,07%</b>
+            <i style="width:0.03202%"></i></div><div class="row"><span>21</span>
+            <span>3 290</span><span>0,03%</span><b>5,44%</b>
+            <i style="width:0.03132%"></i></div><div class="row"><span>139</span>
+            <span>3 016</span><span>0,03%</span><b>7,53%</b>
+            <i style="width:0.02871%"></i></div><div class="row"><span>42</span>
+            <span>2 617</span><span>0,02%</span><b>23,50%</b>
+            <i style="width:0.02491%"></i></div><div class="row"><span>128</span>
+            <span>2 530</span><span>0,02%</span><b>7,08%</b>
+            <i style="width:0.02408%"></i></div><div class="row"><span>138</span>
+            <span>2 455</span><span>0,02%</span><b>9,82%</b>
+            <i style="width:0.02337%"></i></div><div class="row"><span>59</span>
+            <span>2 420</span><span>0,02%</span><b>25,08%</b>
+            <i style="width:0.02304%"></i></div><div class="row"><span>131</span>
+            <span>2 275</span><span>0,02%</span><b>13,49%</b>
+            <i style="width:0.02166%"></i></div><div class="row"><span>133</span>
+            <span>2 050</span><span>0,02%</span><b>5,95%</b>
+            <i style="width:0.01951%"></i></div><div class="row"><span>140</span>
+            <span>2 015</span><span>0,02%</span><b>5,66%</b>
+            <i style="width:0.01918%"></i></div><div class="row"><span>113</span>
+            <span>1 983</span><span>0,02%</span><b>5,55%</b>
+            <i style="width:0.01888%"></i></div><div class="row"><span>127</span>
+            <span>1 910</span><span>0,02%</span><b>5,81%</b>
+            <i style="width:0.01818%"></i></div><div class="row"><span>54</span>
+            <span>1 815</span><span>0,02%</span><b>19,61%</b>
+            <i style="width:0.01728%"></i></div><div class="row"><span>119</span>
+            <span>1 799</span><span>0,02%</span><b>2,50%</b>
+            <i style="width:0.01713%"></i></div><div class="row"><span>148</span>
+            <span>1 785</span><span>0,02%</span><b>10,81%</b>
+            <i style="width:0.01699%"></i></div><div class="row"><span>103</span>
+            <span>1 763</span><span>0,02%</span><b>9,64%</b>
+            <i style="width:0.01678%"></i></div><div class="row"><span>135</span>
+            <span>1 696</span><span>0,02%</span><b>7,43%</b>
+            <i style="width:0.01615%"></i></div><div class="row"><span>44</span>
+            <span>1 652</span><span>0,02%</span><b>22,82%</b>
+            <i style="width:0.01573%"></i></div><div class="row"><span>64</span>
+            <span>1 405</span><span>0,01%</span><b>4,84%</b>
+            <i style="width:0.01337%"></i></div><div class="row"><span>159</span>
+            <span>1 290</span><span>0,01%</span><b>2,09%</b>
+            <i style="width:0.01228%"></i></div><div class="row"><span>35</span>
+            <span>1 213</span><span>0,01%</span><b>16,82%</b>
+            <i style="width:0.01155%"></i></div><div class="row"><span>56</span>
+            <span>1 101</span><span>0,01%</span><b>20,25%</b>
+            <i style="width:0.01048%"></i></div><div class="row"><span>107</span>
+            <span>1 031</span><span>0,01%</span><b>2,91%</b>
+            <i style="width:0.00981%"></i></div><div class="row"><span>121</span>
+            <span>1 022</span><span>0,01%</span><b>31,02%</b>
+            <i style="width:0.00973%"></i></div><div class="row"><span>111</span>
+            <span>1 017</span><span>0,01%</span><b>12,59%</b>
+            <i style="width:0.00968%"></i></div><div class="row"><span>47</span>
+            <span>1 015</span><span>0,01%</span><b>13,10%</b>
+            <i style="width:0.00966%"></i></div><div class="row"><span>65</span>
+            <span>948</span><span>0,01%</span><b>6,86%</b>
+            <i style="width:0.00902%"></i></div><div class="row"><span>132</span>
+            <span>848</span><span>0,01%</span><b>5,42%</b>
+            <i style="width:0.00807%"></i></div><div class="row"><span>36</span>
+            <span>798</span><span>0,01%</span><b>37,59%</b>
+            <i style="width:0.00760%"></i></div><div class="row"><span>106</span>
+            <span>771</span><span>0,01%</span><b>18,16%</b>
+            <i style="width:0.00734%"></i></div><div class="row"><span>86</span>
+            <span>676</span><span>0,01%</span><b>14,05%</b>
+            <i style="width:0.00644%"></i></div><div class="row"><span>129</span>
+            <span>655</span><span>0,01%</span><b>6,87%</b>
+            <i style="width:0.00624%"></i></div><div class="row"><span>45</span>
+            <span>649</span><span>0,01%</span><b>23,27%</b>
+            <i style="width:0.00618%"></i></div><div class="row"><span>94</span>
+            <span>583</span><span>0,01%</span><b>17,84%</b>
+            <i style="width:0.00555%"></i></div><div class="row"><span>108</span>
+            <span>510</span><span>0,00%</span><b>1,37%</b>
+            <i style="width:0.00485%"></i></div><div class="row"><span>98</span>
+            <span>462</span><span>0,00%</span><b>4,11%</b>
+            <i style="width:0.00440%"></i></div><div class="row"><span>88</span>
+            <span>442</span><span>0,00%</span><b>7,47%</b>
+            <i style="width:0.00421%"></i></div><div class="row"><span>20</span>
+            <span>426</span><span>0,00%</span><b>7,04%</b>
+            <i style="width:0.00406%"></i></div><div class="row"><span>93</span>
+            <span>382</span><span>0,00%</span><b>7,59%</b>
+            <i style="width:0.00364%"></i></div><div class="row"><span>53</span>
+            <span>367</span><span>0,00%</span><b>25,89%</b>
+            <i style="width:0.00349%"></i></div><div class="row"><span>78</span>
+            <span>324</span><span>0,00%</span><b>7,10%</b>
+            <i style="width:0.00308%"></i></div><div class="row"><span>130</span>
+            <span>321</span><span>0,00%</span><b>4,05%</b>
+            <i style="width:0.00306%"></i></div><div class="row"><span>96</span>
+            <span>278</span><span>0,00%</span><b>4,32%</b>
+            <i style="width:0.00265%"></i></div><div class="row"><span>90</span>
+            <span>264</span><span>0,00%</span><b>29,17%</b>
+            <i style="width:0.00251%"></i></div><div class="row"><span>92</span>
+            <span>252</span><span>0,00%</span><b>9,13%</b>
+            <i style="width:0.00240%"></i></div><div class="row"><span>118</span>
+            <span>234</span><span>0,00%</span><b>2,56%</b>
+            <i style="width:0.00223%"></i></div><div class="row"><span>63</span>
+            <span>225</span><span>0,00%</span><b>3,56%</b>
+            <i style="width:0.00214%"></i></div><div class="row"><span>97</span>
+            <span>223</span><span>0,00%</span><b>8,97%</b>
+            <i style="width:0.00212%"></i></div><div class="row"><span>146</span>
+            <span>213</span><span>0,00%</span><b>4,23%</b>
+            <i style="width:0.00203%"></i></div><div class="row"><span>32</span>
+            <span>200</span><span>0,00%</span><b>11,00%</b>
+            <i style="width:0.00190%"></i></div><div class="row"><span>114</span>
+            <span>198</span><span>0,00%</span><b>16,67%</b>
+            <i style="width:0.00188%"></i></div><div class="row"><span>48</span>
+            <span>194</span><span>0,00%</span><b>10,82%</b>
+            <i style="width:0.00185%"></i></div><div class="row"><span>66</span>
+            <span>192</span><span>0,00%</span><b>3,12%</b>
+            <i style="width:0.00183%"></i></div><div class="row"><span>89</span>
+            <span>188</span><span>0,00%</span><b>14,36%</b>
+            <i style="width:0.00179%"></i></div><div class="row"><span>80</span>
+            <span>159</span><span>0,00%</span><b>20,75%</b>
+            <i style="width:0.00151%"></i></div><div class="row"><span>73</span>
+            <span>158</span><span>0,00%</span><b>15,82%</b>
+            <i style="width:0.00150%"></i></div><div class="row"><span>17</span>
+            <span>156</span><span>0,00%</span><b>8,97%</b>
+            <i style="width:0.00149%"></i></div><div class="row"><span>81</span>
+            <span>151</span><span>0,00%</span><b>23,18%</b>
+            <i style="width:0.00144%"></i></div><div class="row"><span>110</span>
+            <span>145</span><span>0,00%</span><b>12,41%</b>
+            <i style="width:0.00138%"></i></div><div class="row"><span>137</span>
+            <span>139</span><span>0,00%</span><b>4,32%</b>
+            <i style="width:0.00132%"></i></div><div class="row"><span>46</span>
+            <span>138</span><span>0,00%</span><b>8,70%</b>
+            <i style="width:0.00131%"></i></div><div class="row"><span>49</span>
+            <span>124</span><span>0,00%</span><b>6,45%</b>
+            <i style="width:0.00118%"></i></div><div class="row"><span>38</span>
+            <span>114</span><span>0,00%</span><b>10,53%</b>
+            <i style="width:0.00109%"></i></div><div class="row"><span>99</span>
+            <span>109</span><span>0,00%</span><b>4,59%</b>
+            <i style="width:0.00104%"></i></div><div class="row"><span>95</span>
+            <span>96</span><span>0,00%</span><b>5,21%</b>
+            <i style="width:0.00091%"></i></div><div class="row"><span>126</span>
+            <span>76</span><span>0,00%</span><b>3,95%</b>
+            <i style="width:0.00072%"></i></div><div class="row"><span>69</span>
+            <span>75</span><span>0,00%</span><b>13,33%</b>
+            <i style="width:0.00071%"></i></div><div class="row"><span>40</span>
+            <span>74</span><span>0,00%</span><b>32,43%</b>
+            <i style="width:0.00070%"></i></div><div class="row"><span>104</span>
+            <span>74</span><span>0,00%</span><b>2,70%</b>
+            <i style="width:0.00070%"></i></div><div class="row"><span>101</span>
+            <span>72</span><span>0,00%</span><b>22,22%</b>
+            <i style="width:0.00069%"></i></div><div class="row"><span>87</span>
+            <span>71</span><span>0,00%</span><b>29,58%</b>
+            <i style="width:0.00068%"></i></div><div class="row"><span>100</span>
+            <span>65</span><span>0,00%</span><b>13,85%</b>
+            <i style="width:0.00062%"></i></div><div class="row"><span>51</span>
+            <span>63</span><span>0,00%</span><b>7,94%</b>
+            <i style="width:0.00060%"></i></div><div class="row"><span>117</span>
+            <span>62</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00059%"></i></div><div class="row"><span>39</span>
+            <span>55</span><span>0,00%</span><b>21,82%</b>
+            <i style="width:0.00052%"></i></div><div class="row"><span>134</span>
+            <span>48</span><span>0,00%</span><b>4,17%</b>
+            <i style="width:0.00046%"></i></div><div class="row"><span>82</span>
+            <span>39</span><span>0,00%</span><b>15,38%</b>
+            <i style="width:0.00037%"></i></div><div class="row"><span>71</span>
+            <span>38</span><span>0,00%</span><b>2,63%</b>
+            <i style="width:0.00036%"></i></div><div class="row"><span>68</span>
+            <span>34</span><span>0,00%</span><b>8,82%</b>
+            <i style="width:0.00032%"></i></div><div class="row"><span>79</span>
+            <span>33</span><span>0,00%</span><b>39,39%</b>
+            <i style="width:0.00031%"></i></div><div class="row"><span>76</span>
+            <span>31</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00030%"></i></div><div class="row"><span>58</span>
+            <span>26</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00025%"></i></div><div class="row"><span>70</span>
+            <span>25</span><span>0,00%</span><b>8,00%</b>
+            <i style="width:0.00024%"></i></div><div class="row"><span>123</span>
+            <span>22</span><span>0,00%</span><b>81,82%</b>
+            <i style="width:0.00021%"></i></div><div class="row"><span>43</span>
+            <span>19</span><span>0,00%</span><b>73,68%</b>
+            <i style="width:0.00018%"></i></div><div class="row"><span>75</span>
+            <span>18</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00017%"></i></div><div class="row"><span>83</span>
+            <span>18</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00017%"></i></div><div class="row"><span>67</span>
+            <span>17</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00016%"></i></div><div class="row"><span>50</span>
+            <span>16</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00015%"></i></div><div class="row"><span>57</span>
+            <span>11</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00010%"></i></div><div class="row"><span>74</span>
+            <span>10</span><span>0,00%</span><b>10,00%</b>
+            <i style="width:0.00010%"></i></div><div class="row"><span>62</span>
+            <span>9</span><span>0,00%</span><b>11,11%</b>
+            <i style="width:0.00009%"></i></div><div class="row"><span>28</span>
+            <span>8</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00008%"></i></div><div class="row"><span>41</span>
+            <span>7</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00007%"></i></div><div class="row"><span>115</span>
+            <span>7</span><span>0,00%</span><b>14,29%</b>
+            <i style="width:0.00007%"></i></div><div class="row"><span>2</span>
+            <span>6</span><span>0,00%</span><b>50,00%</b>
+            <i style="width:0.00006%"></i></div><div class="row"><span>34</span>
+            <span>6</span><span>0,00%</span><b>16,67%</b>
+            <i style="width:0.00006%"></i></div><div class="row"><span>105</span>
+            <span>6</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00006%"></i></div><div class="row"><span>33</span>
+            <span>4</span><span>0,00%</span><b>25,00%</b>
+            <i style="width:0.00004%"></i></div><div class="row"><span>102</span>
+            <span>4</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00004%"></i></div><div class="row"><span>27</span>
+            <span>2</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00002%"></i></div><div class="row"><span>112</span>
+            <span>2</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00002%"></i></div><div class="row"><span>5</span>
+            <span>1</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00001%"></i></div><div class="row"><span>6</span>
+            <span>1</span><span>0,00%</span><b>0,00%</b>
+            <i style="width:0.00001%"></i></div></details></article></div>
+<h2 id="corr">Корреляции Пирсона</h2>
+<p>Зелёные ячейки обозначают положительную связь, оранжевые — отрицательную. Цвет становится насыщеннее с ростом абсолютного значения коэффициента. Номера столбцов соответствуют номерам строк.</p>
+<div class="scroll"><table><thead><tr><th>Признак</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead><tr><th>1. Уже есть страховка</th><td title="Previously_Insured × Previously_Insured" style="background:rgba(32,171,142,1.000)">+1.00</td><td title="Previously_Insured × Vehicle_Damage" style="background:rgba(230,128,73,0.836)">-0.84</td><td title="Previously_Insured × Vehicle_Age" style="background:rgba(230,128,73,0.397)">-0.40</td><td title="Previously_Insured × Age" style="background:rgba(230,128,73,0.276)">-0.28</td><td title="Previously_Insured × Annual_Premium" style="background:rgba(32,171,142,0.008)">+0.01</td><td title="Previously_Insured × Vintage" style="background:rgba(32,171,142,0.019)">+0.02</td><td title="Previously_Insured × Gender" style="background:rgba(230,128,73,0.088)">-0.09</td><td title="Previously_Insured × Driving_License" style="background:rgba(32,171,142,0.014)">+0.01</td><td title="Previously_Insured × Response" style="background:rgba(230,128,73,0.346)">-0.35</td></tr><tr><th>2. Повреждения автомобиля</th><td title="Vehicle_Damage × Previously_Insured" style="background:rgba(230,128,73,0.836)">-0.84</td><td title="Vehicle_Damage × Vehicle_Damage" style="background:rgba(32,171,142,1.000)">+1.00</td><td title="Vehicle_Damage × Vehicle_Age" style="background:rgba(32,171,142,0.411)">+0.41</td><td title="Vehicle_Damage × Age" style="background:rgba(32,171,142,0.288)">+0.29</td><td title="Vehicle_Damage × Annual_Premium" style="background:rgba(32,171,142,0.013)">+0.01</td><td title="Vehicle_Damage × Vintage" style="background:rgba(230,128,73,0.019)">-0.02</td><td title="Vehicle_Damage × Gender" style="background:rgba(32,171,142,0.097)">+0.10</td><td title="Vehicle_Damage × Driving_License" style="background:rgba(230,128,73,0.016)">-0.02</td><td title="Vehicle_Damage × Response" style="background:rgba(32,171,142,0.360)">+0.36</td></tr><tr><th>3. Возраст автомобиля</th><td title="Vehicle_Age × Previously_Insured" style="background:rgba(230,128,73,0.397)">-0.40</td><td title="Vehicle_Age × Vehicle_Damage" style="background:rgba(32,171,142,0.411)">+0.41</td><td title="Vehicle_Age × Vehicle_Age" style="background:rgba(32,171,142,1.000)">+1.00</td><td title="Vehicle_Age × Age" style="background:rgba(32,171,142,0.779)">+0.78</td><td title="Vehicle_Age × Annual_Premium" style="background:rgba(32,171,142,0.028)">+0.03</td><td title="Vehicle_Age × Vintage" style="background:rgba(230,128,73,0.018)">-0.02</td><td title="Vehicle_Age × Gender" style="background:rgba(32,171,142,0.167)">+0.17</td><td title="Vehicle_Age × Driving_License" style="background:rgba(230,128,73,0.037)">-0.04</td><td title="Vehicle_Age × Response" style="background:rgba(32,171,142,0.231)">+0.23</td></tr><tr><th>4. Возраст клиента</th><td title="Age × Previously_Insured" style="background:rgba(230,128,73,0.276)">-0.28</td><td title="Age × Vehicle_Damage" style="background:rgba(32,171,142,0.288)">+0.29</td><td title="Age × Vehicle_Age" style="background:rgba(32,171,142,0.779)">+0.78</td><td title="Age × Age" style="background:rgba(32,171,142,1.000)">+1.00</td><td title="Age × Annual_Premium" style="background:rgba(32,171,142,0.056)">+0.06</td><td title="Age × Vintage" style="background:rgba(230,128,73,0.013)">-0.01</td><td title="Age × Gender" style="background:rgba(32,171,142,0.158)">+0.16</td><td title="Age × Driving_License" style="background:rgba(230,128,73,0.079)">-0.08</td><td title="Age × Response" style="background:rgba(32,171,142,0.122)">+0.12</td></tr><tr><th>5. Годовая премия</th><td title="Annual_Premium × Previously_Insured" style="background:rgba(32,171,142,0.008)">+0.01</td><td title="Annual_Premium × Vehicle_Damage" style="background:rgba(32,171,142,0.013)">+0.01</td><td title="Annual_Premium × Vehicle_Age" style="background:rgba(32,171,142,0.028)">+0.03</td><td title="Annual_Premium × Age" style="background:rgba(32,171,142,0.056)">+0.06</td><td title="Annual_Premium × Annual_Premium" style="background:rgba(32,171,142,1.000)">+1.00</td><td title="Annual_Premium × Vintage" style="background:rgba(32,171,142,0.003)">+0.00</td><td title="Annual_Premium × Gender" style="background:rgba(32,171,142,0.011)">+0.01</td><td title="Annual_Premium × Driving_License" style="background:rgba(230,128,73,0.007)">-0.01</td><td title="Annual_Premium × Response" style="background:rgba(32,171,142,0.032)">+0.03</td></tr><tr><th>6. Дней с компанией</th><td title="Vintage × Previously_Insured" style="background:rgba(32,171,142,0.019)">+0.02</td><td title="Vintage × Vehicle_Damage" style="background:rgba(230,128,73,0.019)">-0.02</td><td title="Vintage × Vehicle_Age" style="background:rgba(230,128,73,0.018)">-0.02</td><td title="Vintage × Age" style="background:rgba(230,128,73,0.013)">-0.01</td><td title="Vintage × Annual_Premium" style="background:rgba(32,171,142,0.003)">+0.00</td><td title="Vintage × Vintage" style="background:rgba(32,171,142,1.000)">+1.00</td><td title="Vintage × Gender" style="background:rgba(230,128,73,0.010)">-0.01</td><td title="Vintage × Driving_License" style="background:rgba(230,128,73,0.001)">-0.00</td><td title="Vintage × Response" style="background:rgba(230,128,73,0.015)">-0.02</td></tr><tr><th>7. Пол</th><td title="Gender × Previously_Insured" style="background:rgba(230,128,73,0.088)">-0.09</td><td title="Gender × Vehicle_Damage" style="background:rgba(32,171,142,0.097)">+0.10</td><td title="Gender × Vehicle_Age" style="background:rgba(32,171,142,0.167)">+0.17</td><td title="Gender × Age" style="background:rgba(32,171,142,0.158)">+0.16</td><td title="Gender × Annual_Premium" style="background:rgba(32,171,142,0.011)">+0.01</td><td title="Gender × Vintage" style="background:rgba(230,128,73,0.010)">-0.01</td><td title="Gender × Gender" style="background:rgba(32,171,142,1.000)">+1.00</td><td title="Gender × Driving_License" style="background:rgba(230,128,73,0.019)">-0.02</td><td title="Gender × Response" style="background:rgba(32,171,142,0.055)">+0.06</td></tr><tr><th>8. Права</th><td title="Driving_License × Previously_Insured" style="background:rgba(32,171,142,0.014)">+0.01</td><td title="Driving_License × Vehicle_Damage" style="background:rgba(230,128,73,0.016)">-0.02</td><td title="Driving_License × Vehicle_Age" style="background:rgba(230,128,73,0.037)">-0.04</td><td title="Driving_License × Age" style="background:rgba(230,128,73,0.079)">-0.08</td><td title="Driving_License × Annual_Premium" style="background:rgba(230,128,73,0.007)">-0.01</td><td title="Driving_License × Vintage" style="background:rgba(230,128,73,0.001)">-0.00</td><td title="Driving_License × Gender" style="background:rgba(230,128,73,0.019)">-0.02</td><td title="Driving_License × Driving_License" style="background:rgba(32,171,142,1.000)">+1.00</td><td title="Driving_License × Response" style="background:rgba(32,171,142,0.009)">+0.01</td></tr><tr><th>9. Отклик</th><td title="Response × Previously_Insured" style="background:rgba(230,128,73,0.346)">-0.35</td><td title="Response × Vehicle_Damage" style="background:rgba(32,171,142,0.360)">+0.36</td><td title="Response × Vehicle_Age" style="background:rgba(32,171,142,0.231)">+0.23</td><td title="Response × Age" style="background:rgba(32,171,142,0.122)">+0.12</td><td title="Response × Annual_Premium" style="background:rgba(32,171,142,0.032)">+0.03</td><td title="Response × Vintage" style="background:rgba(230,128,73,0.015)">-0.02</td><td title="Response × Gender" style="background:rgba(32,171,142,0.055)">+0.06</td><td title="Response × Driving_License" style="background:rgba(32,171,142,0.009)">+0.01</td><td title="Response × Response" style="background:rgba(32,171,142,1.000)">+1.00</td></tr></table></div>
+<p>В расчёте 10 504 798 строк с заполненными полями матрицы.
+Единица означает «да», для пола — «мужской». Возраст автомобиля закодирован по порядку от 0 до 2.
+У кодов региона и канала нет естественного порядка, поэтому их сравниваем по группам выше.
+Идентификатор клиента исключён. Слабая линейная связь допускает сложную зависимость от возраста и других признаков.</p>
+<h2 id="checks">Качество данных</h2>
+<p>Пропуски подсчитаны до обработки. В распределениях строки без значения исключаются только из соответствующей группы.
+При пропусках или значениях вне 0 и 1 в целевом столбце анализ останавливается.
+Для кода региона применено исправление 39,2 → 39. Изменено строк — 0.</p>
+<table><thead><tr><th>Столбец</th><th>Пропуски</th><th>Доля</th></tr></thead><tbody><tr><th>id</th><td>0</td><td>0,00%</td></tr><tr><th>Gender</th><td>0</td><td>0,00%</td></tr><tr><th>Age</th><td>0</td><td>0,00%</td></tr><tr><th>Driving_License</th><td>0</td><td>0,00%</td></tr><tr><th>Region_Code</th><td>0</td><td>0,00%</td></tr><tr><th>Previously_Insured</th><td>0</td><td>0,00%</td></tr><tr><th>Vehicle_Age</th><td>0</td><td>0,00%</td></tr><tr><th>Vehicle_Damage</th><td>0</td><td>0,00%</td></tr><tr><th>Annual_Premium</th><td>0</td><td>0,00%</td></tr><tr><th>Policy_Sales_Channel</th><td>0</td><td>0,00%</td></tr><tr><th>Vintage</th><td>0</td><td>0,00%</td></tr><tr><th>Response</th><td>0</td><td>0,00%</td></tr></tbody></table>
+<p>Повторить анализ из корня проекта</p>
+<code>python scripts/eda.py --train data/raw/train.csv --holdout-rows 1000000</code>
+</main></body></html>
