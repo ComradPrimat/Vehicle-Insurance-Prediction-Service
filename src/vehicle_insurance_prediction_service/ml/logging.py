@@ -12,3 +12,5 @@ TRACKING_URI = os.getenv(
 def configure_mlflow():
     """Настраивает локальное хранилище MLflow."""
     mlflow.set_tracking_uri(TRACKING_URI)
+
+print(TRACKING_URI)
