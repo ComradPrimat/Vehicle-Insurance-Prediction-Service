@@ -1,0 +1,1401 @@
+{
+  "rows": 10504798,
+  "holdout": 1000000,
+  "complete": 10504798,
+  "missing": {
+    "id": 0,
+    "Gender": 0,
+    "Age": 0,
+    "Driving_License": 0,
+    "Region_Code": 0,
+    "Previously_Insured": 0,
+    "Vehicle_Age": 0,
+    "Vehicle_Damage": 0,
+    "Annual_Premium": 0,
+    "Policy_Sales_Channel": 0,
+    "Vintage": 0,
+    "Response": 0
+  },
+  "corrected": 0,
+  "positives": 1292352,
+  "corr": {
+    "Previously_Insured": {
+      "Previously_Insured": 1.0,
+      "Vehicle_Damage": -0.8362405808,
+      "Vehicle_Age": -0.3969078311,
+      "Age": -0.2763612597,
+      "Annual_Premium": 0.0076370996,
+      "Vintage": 0.0194280264,
+      "Gender": -0.0875467175,
+      "Driving_License": 0.0137283487,
+      "Response": -0.3459510052
+    },
+    "Vehicle_Damage": {
+      "Previously_Insured": -0.8362405808,
+      "Vehicle_Damage": 1.0,
+      "Vehicle_Age": 0.4106815743,
+      "Age": 0.2880886419,
+      "Annual_Premium": 0.012697422,
+      "Vintage": -0.0194575535,
+      "Gender": 0.0970017245,
+      "Driving_License": -0.0156149518,
+      "Response": 0.3597678808
+    },
+    "Vehicle_Age": {
+      "Previously_Insured": -0.3969078311,
+      "Vehicle_Damage": 0.4106815743,
+      "Vehicle_Age": 1.0,
+      "Age": 0.7790001524,
+      "Annual_Premium": 0.0279905724,
+      "Vintage": -0.0180965578,
+      "Gender": 0.1672293323,
+      "Driving_License": -0.036530236,
+      "Response": 0.2311231483
+    },
+    "Age": {
+      "Previously_Insured": -0.2763612597,
+      "Vehicle_Damage": 0.2880886419,
+      "Vehicle_Age": 0.7790001524,
+      "Age": 1.0,
+      "Annual_Premium": 0.0561867109,
+      "Vintage": -0.0132685468,
+      "Gender": 0.1575958605,
+      "Driving_License": -0.0785483459,
+      "Response": 0.1222258694
+    },
+    "Annual_Premium": {
+      "Previously_Insured": 0.0076370996,
+      "Vehicle_Damage": 0.012697422,
+      "Vehicle_Age": 0.0279905724,
+      "Age": 0.0561867109,
+      "Annual_Premium": 1.0,
+      "Vintage": 0.0031746628,
+      "Gender": 0.0107359959,
+      "Driving_License": -0.0072667369,
+      "Response": 0.0321670429
+    },
+    "Vintage": {
+      "Previously_Insured": 0.0194280264,
+      "Vehicle_Damage": -0.0194575535,
+      "Vehicle_Age": -0.0180965578,
+      "Age": -0.0132685468,
+      "Annual_Premium": 0.0031746628,
+      "Vintage": 1.0,
+      "Gender": -0.0095503755,
+      "Driving_License": -0.0008517402,
+      "Response": -0.0152221186
+    },
+    "Gender": {
+      "Previously_Insured": -0.0875467175,
+      "Vehicle_Damage": 0.0970017245,
+      "Vehicle_Age": 0.1672293323,
+      "Age": 0.1575958605,
+      "Annual_Premium": 0.0107359959,
+      "Vintage": -0.0095503755,
+      "Gender": 1.0,
+      "Driving_License": -0.0188776449,
+      "Response": 0.0552277798
+    },
+    "Driving_License": {
+      "Previously_Insured": 0.0137283487,
+      "Vehicle_Damage": -0.0156149518,
+      "Vehicle_Age": -0.036530236,
+      "Age": -0.0785483459,
+      "Annual_Premium": -0.0072667369,
+      "Vintage": -0.0008517402,
+      "Gender": -0.0188776449,
+      "Driving_License": 1.0,
+      "Response": 0.0092861414
+    },
+    "Response": {
+      "Previously_Insured": -0.3459510052,
+      "Vehicle_Damage": 0.3597678808,
+      "Vehicle_Age": 0.2311231483,
+      "Age": 0.1222258694,
+      "Annual_Premium": 0.0321670429,
+      "Vintage": -0.0152221186,
+      "Gender": 0.0552277798,
+      "Driving_License": 0.0092861414,
+      "Response": 1.0
+    }
+  },
+  "distributions": {
+    "Previously_Insured": [
+      {
+        "group": "Нет",
+        "rows": 5641444,
+        "positives": 1289245
+      },
+      {
+        "group": "Да",
+        "rows": 4863354,
+        "positives": 3107
+      }
+    ],
+    "Vehicle_Damage": [
+      {
+        "group": "Нет",
+        "rows": 5224019,
+        "positives": 22010
+      },
+      {
+        "group": "Да",
+        "rows": 5280779,
+        "positives": 1270342
+      }
+    ],
+    "Vehicle_Age": [
+      {
+        "group": "< 1 года",
+        "rows": 4605794,
+        "positives": 190617
+      },
+      {
+        "group": "1–2 года",
+        "rows": 5462483,
+        "positives": 971175
+      },
+      {
+        "group": "> 2 лет",
+        "rows": 436521,
+        "positives": 130560
+      }
+    ],
+    "Age": [
+      {
+        "group": "20–24",
+        "rows": 2650753,
+        "positives": 83922
+      },
+      {
+        "group": "25–29",
+        "rows": 1659659,
+        "positives": 78066
+      },
+      {
+        "group": "30–34",
+        "rows": 716865,
+        "positives": 131631
+      },
+      {
+        "group": "35–39",
+        "rows": 774934,
+        "positives": 172471
+      },
+      {
+        "group": "40–44",
+        "rows": 1132781,
+        "positives": 245323
+      },
+      {
+        "group": "45–49",
+        "rows": 1067136,
+        "positives": 231681
+      },
+      {
+        "group": "50–54",
+        "rows": 787637,
+        "positives": 148432
+      },
+      {
+        "group": "55–59",
+        "rows": 561333,
+        "positives": 89004
+      },
+      {
+        "group": "60–64",
+        "rows": 441542,
+        "positives": 54566
+      },
+      {
+        "group": "65–69",
+        "rows": 364028,
+        "positives": 35690
+      },
+      {
+        "group": "70–74",
+        "rows": 218085,
+        "positives": 15588
+      },
+      {
+        "group": "75–79",
+        "rows": 117552,
+        "positives": 5415
+      },
+      {
+        "group": "≥ 80",
+        "rows": 12493,
+        "positives": 563
+      }
+    ],
+    "Annual_Premium": [
+      {
+        "group": "2 630",
+        "rows": 1929139,
+        "positives": 246917
+      },
+      {
+        "group": "2 631–9 999",
+        "rows": 326,
+        "positives": 58
+      },
+      {
+        "group": "10 000–19 999",
+        "rows": 29842,
+        "positives": 2179
+      },
+      {
+        "group": "20 000–29 999",
+        "rows": 2533576,
+        "positives": 235348
+      },
+      {
+        "group": "30 000–39 999",
+        "rows": 3520590,
+        "positives": 417206
+      },
+      {
+        "group": "40 000–49 999",
+        "rows": 1584950,
+        "positives": 247726
+      },
+      {
+        "group": "50 000–59 999",
+        "rows": 652482,
+        "positives": 103684
+      },
+      {
+        "group": "60 000–79 999",
+        "rows": 239786,
+        "positives": 37149
+      },
+      {
+        "group": "80 000–99 999",
+        "rows": 11996,
+        "positives": 1663
+      },
+      {
+        "group": "≥ 100 000",
+        "rows": 2111,
+        "positives": 422
+      }
+    ],
+    "Vintage": [
+      {
+        "group": "< 30",
+        "rows": 476000,
+        "positives": 58300
+      },
+      {
+        "group": "30–59",
+        "rows": 788340,
+        "positives": 122278
+      },
+      {
+        "group": "60–89",
+        "rows": 995415,
+        "positives": 110699
+      },
+      {
+        "group": "90–119",
+        "rows": 1249523,
+        "positives": 129185
+      },
+      {
+        "group": "120–149",
+        "rows": 1124583,
+        "positives": 164527
+      },
+      {
+        "group": "150–179",
+        "rows": 1055588,
+        "positives": 128010
+      },
+      {
+        "group": "180–209",
+        "rows": 1233046,
+        "positives": 167871
+      },
+      {
+        "group": "210–239",
+        "rows": 1170640,
+        "positives": 149557
+      },
+      {
+        "group": "240–269",
+        "rows": 1283281,
+        "positives": 141239
+      },
+      {
+        "group": "≥ 270",
+        "rows": 1128382,
+        "positives": 120686
+      }
+    ],
+    "Gender": [
+      {
+        "group": "Женский",
+        "rows": 4817986,
+        "positives": 497778
+      },
+      {
+        "group": "Мужской",
+        "rows": 5686812,
+        "positives": 794574
+      }
+    ],
+    "Driving_License": [
+      {
+        "group": "Нет",
+        "rows": 20805,
+        "positives": 1135
+      },
+      {
+        "group": "Есть",
+        "rows": 10483993,
+        "positives": 1291217
+      }
+    ],
+    "Region_Code": [
+      {
+        "group": "0",
+        "rows": 54096,
+        "positives": 4063
+      },
+      {
+        "group": "1",
+        "rows": 31028,
+        "positives": 3205
+      },
+      {
+        "group": "2",
+        "rows": 107660,
+        "positives": 7662
+      },
+      {
+        "group": "3",
+        "rows": 225045,
+        "positives": 28585
+      },
+      {
+        "group": "4",
+        "rows": 47984,
+        "positives": 7562
+      },
+      {
+        "group": "5",
+        "rows": 33716,
+        "positives": 3771
+      },
+      {
+        "group": "6",
+        "rows": 165299,
+        "positives": 11228
+      },
+      {
+        "group": "7",
+        "rows": 84219,
+        "positives": 10703
+      },
+      {
+        "group": "8",
+        "rows": 932185,
+        "positives": 81826
+      },
+      {
+        "group": "9",
+        "rows": 85274,
+        "positives": 6881
+      },
+      {
+        "group": "10",
+        "rows": 115164,
+        "positives": 6733
+      },
+      {
+        "group": "11",
+        "rows": 254092,
+        "positives": 27430
+      },
+      {
+        "group": "12",
+        "rows": 84139,
+        "positives": 8440
+      },
+      {
+        "group": "13",
+        "rows": 99355,
+        "positives": 8816
+      },
+      {
+        "group": "14",
+        "rows": 122978,
+        "positives": 10495
+      },
+      {
+        "group": "15",
+        "rows": 368834,
+        "positives": 24795
+      },
+      {
+        "group": "16",
+        "rows": 50144,
+        "positives": 3356
+      },
+      {
+        "group": "17",
+        "rows": 68146,
+        "positives": 4946
+      },
+      {
+        "group": "18",
+        "rows": 135566,
+        "positives": 17646
+      },
+      {
+        "group": "19",
+        "rows": 40374,
+        "positives": 6751
+      },
+      {
+        "group": "20",
+        "rows": 53805,
+        "positives": 5876
+      },
+      {
+        "group": "21",
+        "rows": 115972,
+        "positives": 8125
+      },
+      {
+        "group": "22",
+        "rows": 33711,
+        "positives": 2052
+      },
+      {
+        "group": "23",
+        "rows": 49806,
+        "positives": 7733
+      },
+      {
+        "group": "24",
+        "rows": 63252,
+        "positives": 9188
+      },
+      {
+        "group": "25",
+        "rows": 64374,
+        "positives": 2782
+      },
+      {
+        "group": "26",
+        "rows": 65051,
+        "positives": 4614
+      },
+      {
+        "group": "27",
+        "rows": 72057,
+        "positives": 5142
+      },
+      {
+        "group": "28",
+        "rows": 3150764,
+        "positives": 604461
+      },
+      {
+        "group": "29",
+        "rows": 308722,
+        "positives": 36085
+      },
+      {
+        "group": "30",
+        "rows": 335220,
+        "positives": 23346
+      },
+      {
+        "group": "31",
+        "rows": 53438,
+        "positives": 5291
+      },
+      {
+        "group": "32",
+        "rows": 71921,
+        "positives": 6054
+      },
+      {
+        "group": "33",
+        "rows": 212301,
+        "positives": 20315
+      },
+      {
+        "group": "34",
+        "rows": 44404,
+        "positives": 3194
+      },
+      {
+        "group": "35",
+        "rows": 182475,
+        "positives": 22132
+      },
+      {
+        "group": "36",
+        "rows": 239166,
+        "positives": 18639
+      },
+      {
+        "group": "37",
+        "rows": 145207,
+        "positives": 11141
+      },
+      {
+        "group": "38",
+        "rows": 55336,
+        "positives": 10564
+      },
+      {
+        "group": "39",
+        "rows": 126165,
+        "positives": 15358
+      },
+      {
+        "group": "40",
+        "rows": 32749,
+        "positives": 3986
+      },
+      {
+        "group": "41",
+        "rows": 508979,
+        "positives": 58069
+      },
+      {
+        "group": "42",
+        "rows": 12573,
+        "positives": 1100
+      },
+      {
+        "group": "43",
+        "rows": 69264,
+        "positives": 6293
+      },
+      {
+        "group": "44",
+        "rows": 18589,
+        "positives": 552
+      },
+      {
+        "group": "45",
+        "rows": 145364,
+        "positives": 15646
+      },
+      {
+        "group": "46",
+        "rows": 527921,
+        "positives": 50780
+      },
+      {
+        "group": "47",
+        "rows": 209329,
+        "positives": 17403
+      },
+      {
+        "group": "48",
+        "rows": 104297,
+        "positives": 9731
+      },
+      {
+        "group": "49",
+        "rows": 46366,
+        "positives": 3387
+      },
+      {
+        "group": "50",
+        "rows": 276064,
+        "positives": 17746
+      },
+      {
+        "group": "51",
+        "rows": 1703,
+        "positives": 317
+      },
+      {
+        "group": "52",
+        "rows": 3155,
+        "positives": 356
+      }
+    ],
+    "Policy_Sales_Channel": [
+      {
+        "group": "1",
+        "rows": 30157,
+        "positives": 744
+      },
+      {
+        "group": "2",
+        "rows": 6,
+        "positives": 3
+      },
+      {
+        "group": "3",
+        "rows": 12836,
+        "positives": 3892
+      },
+      {
+        "group": "4",
+        "rows": 12093,
+        "positives": 2388
+      },
+      {
+        "group": "5",
+        "rows": 1,
+        "positives": 0
+      },
+      {
+        "group": "6",
+        "rows": 1,
+        "positives": 0
+      },
+      {
+        "group": "7",
+        "rows": 40546,
+        "positives": 4636
+      },
+      {
+        "group": "8",
+        "rows": 37815,
+        "positives": 3177
+      },
+      {
+        "group": "9",
+        "rows": 4966,
+        "positives": 457
+      },
+      {
+        "group": "10",
+        "rows": 6134,
+        "positives": 1168
+      },
+      {
+        "group": "11",
+        "rows": 30019,
+        "positives": 2708
+      },
+      {
+        "group": "12",
+        "rows": 19468,
+        "positives": 3171
+      },
+      {
+        "group": "13",
+        "rows": 49679,
+        "positives": 7059
+      },
+      {
+        "group": "14",
+        "rows": 15303,
+        "positives": 1585
+      },
+      {
+        "group": "15",
+        "rows": 20186,
+        "positives": 1769
+      },
+      {
+        "group": "16",
+        "rows": 12623,
+        "positives": 1037
+      },
+      {
+        "group": "17",
+        "rows": 156,
+        "positives": 14
+      },
+      {
+        "group": "18",
+        "rows": 3947,
+        "positives": 142
+      },
+      {
+        "group": "19",
+        "rows": 5324,
+        "positives": 384
+      },
+      {
+        "group": "20",
+        "rows": 426,
+        "positives": 30
+      },
+      {
+        "group": "21",
+        "rows": 3290,
+        "positives": 179
+      },
+      {
+        "group": "22",
+        "rows": 8145,
+        "positives": 462
+      },
+      {
+        "group": "23",
+        "rows": 11002,
+        "positives": 1445
+      },
+      {
+        "group": "24",
+        "rows": 19970,
+        "positives": 2698
+      },
+      {
+        "group": "25",
+        "rows": 50952,
+        "positives": 10024
+      },
+      {
+        "group": "26",
+        "rows": 2222020,
+        "positives": 461760
+      },
+      {
+        "group": "27",
+        "rows": 2,
+        "positives": 0
+      },
+      {
+        "group": "28",
+        "rows": 8,
+        "positives": 0
+      },
+      {
+        "group": "29",
+        "rows": 21671,
+        "positives": 2681
+      },
+      {
+        "group": "30",
+        "rows": 35444,
+        "positives": 3956
+      },
+      {
+        "group": "31",
+        "rows": 16546,
+        "positives": 4312
+      },
+      {
+        "group": "32",
+        "rows": 200,
+        "positives": 22
+      },
+      {
+        "group": "33",
+        "rows": 4,
+        "positives": 1
+      },
+      {
+        "group": "34",
+        "rows": 6,
+        "positives": 1
+      },
+      {
+        "group": "35",
+        "rows": 1213,
+        "positives": 204
+      },
+      {
+        "group": "36",
+        "rows": 798,
+        "positives": 300
+      },
+      {
+        "group": "37",
+        "rows": 3473,
+        "positives": 369
+      },
+      {
+        "group": "38",
+        "rows": 114,
+        "positives": 12
+      },
+      {
+        "group": "39",
+        "rows": 55,
+        "positives": 12
+      },
+      {
+        "group": "40",
+        "rows": 74,
+        "positives": 24
+      },
+      {
+        "group": "41",
+        "rows": 7,
+        "positives": 0
+      },
+      {
+        "group": "42",
+        "rows": 2617,
+        "positives": 615
+      },
+      {
+        "group": "43",
+        "rows": 19,
+        "positives": 14
+      },
+      {
+        "group": "44",
+        "rows": 1652,
+        "positives": 377
+      },
+      {
+        "group": "45",
+        "rows": 649,
+        "positives": 151
+      },
+      {
+        "group": "46",
+        "rows": 138,
+        "positives": 12
+      },
+      {
+        "group": "47",
+        "rows": 1015,
+        "positives": 133
+      },
+      {
+        "group": "48",
+        "rows": 194,
+        "positives": 21
+      },
+      {
+        "group": "49",
+        "rows": 124,
+        "positives": 8
+      },
+      {
+        "group": "50",
+        "rows": 16,
+        "positives": 0
+      },
+      {
+        "group": "51",
+        "rows": 63,
+        "positives": 5
+      },
+      {
+        "group": "52",
+        "rows": 28582,
+        "positives": 2967
+      },
+      {
+        "group": "53",
+        "rows": 367,
+        "positives": 95
+      },
+      {
+        "group": "54",
+        "rows": 1815,
+        "positives": 356
+      },
+      {
+        "group": "55",
+        "rows": 35023,
+        "positives": 5286
+      },
+      {
+        "group": "56",
+        "rows": 1101,
+        "positives": 223
+      },
+      {
+        "group": "57",
+        "rows": 11,
+        "positives": 0
+      },
+      {
+        "group": "58",
+        "rows": 26,
+        "positives": 0
+      },
+      {
+        "group": "59",
+        "rows": 2420,
+        "positives": 607
+      },
+      {
+        "group": "60",
+        "rows": 13487,
+        "positives": 1324
+      },
+      {
+        "group": "61",
+        "rows": 15854,
+        "positives": 1496
+      },
+      {
+        "group": "62",
+        "rows": 9,
+        "positives": 1
+      },
+      {
+        "group": "63",
+        "rows": 225,
+        "positives": 8
+      },
+      {
+        "group": "64",
+        "rows": 1405,
+        "positives": 68
+      },
+      {
+        "group": "65",
+        "rows": 948,
+        "positives": 65
+      },
+      {
+        "group": "66",
+        "rows": 192,
+        "positives": 6
+      },
+      {
+        "group": "67",
+        "rows": 17,
+        "positives": 0
+      },
+      {
+        "group": "68",
+        "rows": 34,
+        "positives": 3
+      },
+      {
+        "group": "69",
+        "rows": 75,
+        "positives": 10
+      },
+      {
+        "group": "70",
+        "rows": 25,
+        "positives": 2
+      },
+      {
+        "group": "71",
+        "rows": 38,
+        "positives": 1
+      },
+      {
+        "group": "73",
+        "rows": 158,
+        "positives": 25
+      },
+      {
+        "group": "74",
+        "rows": 10,
+        "positives": 1
+      },
+      {
+        "group": "75",
+        "rows": 18,
+        "positives": 0
+      },
+      {
+        "group": "76",
+        "rows": 31,
+        "positives": 0
+      },
+      {
+        "group": "78",
+        "rows": 324,
+        "positives": 23
+      },
+      {
+        "group": "79",
+        "rows": 33,
+        "positives": 13
+      },
+      {
+        "group": "80",
+        "rows": 159,
+        "positives": 33
+      },
+      {
+        "group": "81",
+        "rows": 151,
+        "positives": 35
+      },
+      {
+        "group": "82",
+        "rows": 39,
+        "positives": 6
+      },
+      {
+        "group": "83",
+        "rows": 18,
+        "positives": 0
+      },
+      {
+        "group": "86",
+        "rows": 676,
+        "positives": 95
+      },
+      {
+        "group": "87",
+        "rows": 71,
+        "positives": 21
+      },
+      {
+        "group": "88",
+        "rows": 442,
+        "positives": 33
+      },
+      {
+        "group": "89",
+        "rows": 188,
+        "positives": 27
+      },
+      {
+        "group": "90",
+        "rows": 264,
+        "positives": 77
+      },
+      {
+        "group": "91",
+        "rows": 3364,
+        "positives": 776
+      },
+      {
+        "group": "92",
+        "rows": 252,
+        "positives": 23
+      },
+      {
+        "group": "93",
+        "rows": 382,
+        "positives": 29
+      },
+      {
+        "group": "94",
+        "rows": 583,
+        "positives": 104
+      },
+      {
+        "group": "95",
+        "rows": 96,
+        "positives": 5
+      },
+      {
+        "group": "96",
+        "rows": 278,
+        "positives": 12
+      },
+      {
+        "group": "97",
+        "rows": 223,
+        "positives": 20
+      },
+      {
+        "group": "98",
+        "rows": 462,
+        "positives": 19
+      },
+      {
+        "group": "99",
+        "rows": 109,
+        "positives": 5
+      },
+      {
+        "group": "100",
+        "rows": 65,
+        "positives": 9
+      },
+      {
+        "group": "101",
+        "rows": 72,
+        "positives": 16
+      },
+      {
+        "group": "102",
+        "rows": 4,
+        "positives": 0
+      },
+      {
+        "group": "103",
+        "rows": 1763,
+        "positives": 170
+      },
+      {
+        "group": "104",
+        "rows": 74,
+        "positives": 2
+      },
+      {
+        "group": "105",
+        "rows": 6,
+        "positives": 0
+      },
+      {
+        "group": "106",
+        "rows": 771,
+        "positives": 140
+      },
+      {
+        "group": "107",
+        "rows": 1031,
+        "positives": 30
+      },
+      {
+        "group": "108",
+        "rows": 510,
+        "positives": 7
+      },
+      {
+        "group": "109",
+        "rows": 4340,
+        "positives": 530
+      },
+      {
+        "group": "110",
+        "rows": 145,
+        "positives": 18
+      },
+      {
+        "group": "111",
+        "rows": 1017,
+        "positives": 128
+      },
+      {
+        "group": "112",
+        "rows": 2,
+        "positives": 0
+      },
+      {
+        "group": "113",
+        "rows": 1983,
+        "positives": 110
+      },
+      {
+        "group": "114",
+        "rows": 198,
+        "positives": 33
+      },
+      {
+        "group": "115",
+        "rows": 7,
+        "positives": 1
+      },
+      {
+        "group": "116",
+        "rows": 3873,
+        "positives": 437
+      },
+      {
+        "group": "117",
+        "rows": 62,
+        "positives": 0
+      },
+      {
+        "group": "118",
+        "rows": 234,
+        "positives": 6
+      },
+      {
+        "group": "119",
+        "rows": 1799,
+        "positives": 45
+      },
+      {
+        "group": "120",
+        "rows": 18621,
+        "positives": 1587
+      },
+      {
+        "group": "121",
+        "rows": 1022,
+        "positives": 317
+      },
+      {
+        "group": "122",
+        "rows": 259369,
+        "positives": 44476
+      },
+      {
+        "group": "123",
+        "rows": 22,
+        "positives": 18
+      },
+      {
+        "group": "124",
+        "rows": 2067342,
+        "positives": 398120
+      },
+      {
+        "group": "125",
+        "rows": 27634,
+        "positives": 3431
+      },
+      {
+        "group": "126",
+        "rows": 76,
+        "positives": 3
+      },
+      {
+        "group": "127",
+        "rows": 1910,
+        "positives": 111
+      },
+      {
+        "group": "128",
+        "rows": 2530,
+        "positives": 179
+      },
+      {
+        "group": "129",
+        "rows": 655,
+        "positives": 45
+      },
+      {
+        "group": "130",
+        "rows": 321,
+        "positives": 13
+      },
+      {
+        "group": "131",
+        "rows": 2275,
+        "positives": 307
+      },
+      {
+        "group": "132",
+        "rows": 848,
+        "positives": 46
+      },
+      {
+        "group": "133",
+        "rows": 2050,
+        "positives": 122
+      },
+      {
+        "group": "134",
+        "rows": 48,
+        "positives": 2
+      },
+      {
+        "group": "135",
+        "rows": 1696,
+        "positives": 126
+      },
+      {
+        "group": "136",
+        "rows": 4379,
+        "positives": 945
+      },
+      {
+        "group": "137",
+        "rows": 139,
+        "positives": 6
+      },
+      {
+        "group": "138",
+        "rows": 2455,
+        "positives": 241
+      },
+      {
+        "group": "139",
+        "rows": 3016,
+        "positives": 227
+      },
+      {
+        "group": "140",
+        "rows": 2015,
+        "positives": 114
+      },
+      {
+        "group": "145",
+        "rows": 4196,
+        "positives": 493
+      },
+      {
+        "group": "146",
+        "rows": 213,
+        "positives": 9
+      },
+      {
+        "group": "147",
+        "rows": 4432,
+        "positives": 836
+      },
+      {
+        "group": "148",
+        "rows": 1785,
+        "positives": 193
+      },
+      {
+        "group": "150",
+        "rows": 7535,
+        "positives": 1865
+      },
+      {
+        "group": "151",
+        "rows": 101974,
+        "positives": 2961
+      },
+      {
+        "group": "152",
+        "rows": 3804105,
+        "positives": 99681
+      },
+      {
+        "group": "153",
+        "rows": 15055,
+        "positives": 849
+      },
+      {
+        "group": "154",
+        "rows": 155215,
+        "positives": 38799
+      },
+      {
+        "group": "155",
+        "rows": 31080,
+        "positives": 9855
+      },
+      {
+        "group": "156",
+        "rows": 289345,
+        "positives": 59364
+      },
+      {
+        "group": "157",
+        "rows": 183225,
+        "positives": 47674
+      },
+      {
+        "group": "158",
+        "rows": 13313,
+        "positives": 3555
+      },
+      {
+        "group": "159",
+        "rows": 1290,
+        "positives": 27
+      },
+      {
+        "group": "160",
+        "rows": 584816,
+        "positives": 12109
+      },
+      {
+        "group": "163",
+        "rows": 77688,
+        "positives": 23902
+      }
+    ],
+    "Response": [
+      {
+        "group": "Нет",
+        "rows": 9212446,
+        "positives": null
+      },
+      {
+        "group": "Да",
+        "rows": 1292352,
+        "positives": null
+      }
+    ]
+  }
+}

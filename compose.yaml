@@ -1,11 +1,15 @@
 name: vehicle-insurance
+
+x-service: &service
+  restart: unless-stopped
+  init: true
+
 services:
-  web:
+  inference:
+    <<: *service
     build:
       context: .
-      dockerfile: Dockerfile
-    ports:
-      - "${BIND_ADDRESS:-0.0.0.0}:${PORT:-8007}:8007"
+      target: inference
     volumes:
       - type: bind
         source: ./artifacts
@@ -15,15 +19,38 @@ services:
           create_host_path: false
     environment:
       MODEL_PATH: /app/artifacts/model.cbm
-    restart: unless-stopped
-    init: true
     healthcheck:
       test:
         - CMD
         - python
         - -c
-        - "import json, urllib.request; r = json.load(urllib.request.urlopen('http://127.0.0.1:8007/api/health', timeout=3)); assert r['status'] == 'ready'"
-      interval: 30s
+        - "import json, urllib.request; r = json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)); assert r['status'] == 'ready'"
+      interval: 10s
       timeout: 5s
+      start_period: 20s
+      retries: 3
+
+  web:
+    <<: *service
+    build:
+      context: .
+      target: web
+    ports:
+      - "${BIND_ADDRESS:-0.0.0.0}:${PORT:-8007}:8007"
+    depends_on:
+      inference:
+        condition: service_healthy
+    environment:
+      INFERENCE_URL: http://inference:8000
+      POSTER_SERVICE_URL: ${POSTER_SERVICE_URL:-}
+      POSTER_SERVICE_TOKEN: ${POSTER_SERVICE_TOKEN:-}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json, urllib.request; r = json.load(urllib.request.urlopen('http://127.0.0.1:8007/api/health', timeout=6)); assert r['status'] == 'ready'"
+      interval: 30s
+      timeout: 8s
       start_period: 20s
       retries: 3

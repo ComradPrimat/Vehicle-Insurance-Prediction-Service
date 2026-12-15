@@ -1,502 +1,92 @@
 <!doctype html>
 <html lang="ru">
-<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Отклик на автострахование · S4E7</title>
-<style>
-  :root{
-    --bg:#070b12;
-    --bg-soft:#0c1320;
-    --card:#111a2b;
-    --card-2:#16213500;
-    --line:#22304a;
-    --text:#e8eef8;
-    --muted:#8fa3bf;
-    --accent:#5ce6b4;
-    --accent-2:#63a8ff;
-    --warn:#ffbf5e;
-    --bad:#ff7a7a;
-    --radius:18px;
-    --shadow:0 24px 60px -30px rgba(0,0,0,.9);
-  }
-  *{box-sizing:border-box}
-  html{color-scheme:dark}
-  body{
-    margin:0;min-height:100vh;color:var(--text);
-    font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:
-      radial-gradient(900px 500px at 12% -10%,rgba(92,230,180,.13),transparent 60%),
-      radial-gradient(800px 520px at 92% 8%,rgba(99,168,255,.12),transparent 60%),
-      var(--bg);
-  }
-  .wrap{max-width:1080px;margin:0 auto;padding:44px 20px 64px}
-  /* ---------- header ---------- */
-  .top{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:34px}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--muted);font-weight:600
-  }
-  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);display:block}
-  h1{margin:10px 0 8px;font-size:clamp(28px,4.4vw,42px);line-height:1.12;letter-spacing:-.02em;font-weight:700}
-  .sub{margin:0;color:var(--muted);max-width:56ch}
-  .status{
-    display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;
-    border:1px solid var(--line);background:rgba(22,33,53,.7);font-size:14px;color:var(--muted);
-    white-space:nowrap;backdrop-filter:blur(6px)
-  }
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
-  .status[data-state="ready"]{color:#bdf5df;border-color:rgba(92,230,180,.35)}
-  .status[data-state="ready"] .dot{background:var(--accent);box-shadow:0 0 0 4px rgba(92,230,180,.14)}
-  .status[data-state="error"]{color:#ffc9c9;border-color:rgba(255,122,122,.35)}
-  .status[data-state="error"] .dot{background:var(--bad)}
-  .pulse{animation:pulse 1.6s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  /* ---------- layout ---------- */
-  .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
-  @media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
-  .card{
-    background:linear-gradient(180deg,rgba(22,33,53,.92),rgba(13,20,32,.92));
-    border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)
-  }
-  /* ---------- form ---------- */
-  form{padding:26px}
-  .group+.group{margin-top:24px;padding-top:22px;border-top:1px solid rgba(34,48,74,.7)}
-  .group-title{
-    display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:12px;font-weight:700;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--muted)
-  }
-  .group-title span{
-    display:grid;place-items:center;width:20px;height:20px;border-radius:6px;font-size:11px;
-    background:rgba(92,230,180,.12);color:var(--accent);letter-spacing:0
-  }
-  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
-  @media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
-  .field{display:grid;gap:7px;min-width:0}
-  .field label{font-size:13.5px;color:#c3d2e6;font-weight:500}
-  .field .hint{font-size:11.5px;color:var(--muted);font-weight:400}
-  .control{position:relative;display:flex;align-items:center}
-  input,select{
-    width:100%;min-width:0;font:inherit;color:var(--text);background:#0a1220;
-    border:1px solid var(--line);border-radius:11px;padding:11px 13px;
-    transition:border-color .15s,box-shadow .15s,background .15s;appearance:none
-  }
-  input:hover,select:hover{border-color:#2f4463}
-  input:focus,select:focus{
-    outline:none;border-color:var(--accent);background:#0b1524;
-    box-shadow:0 0 0 3px rgba(92,230,180,.14)
-  }
-  select{
-    cursor:pointer;padding-right:38px;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238fa3bf' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 14px center
-  }
-  input[type=number]::-webkit-outer-spin-button,
-  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-  input[type=number]{-moz-appearance:textfield}
-  .suffix{
-    position:absolute;right:12px;font-size:12px;color:var(--muted);pointer-events:none
-  }
-  .field.invalid input,.field.invalid select{border-color:var(--bad);box-shadow:0 0 0 3px rgba(255,122,122,.12)}
-  .err{font-size:11.5px;color:var(--bad);min-height:0}
-  .actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-  button{
-    font:inherit;font-weight:650;border:0;border-radius:12px;padding:13px 22px;cursor:pointer;
-    transition:transform .12s,box-shadow .18s,background .18s;display:inline-flex;align-items:center;gap:9px
-  }
-  button:active{transform:translateY(1px)}
-  .primary{
-    flex:1 1 200px;justify-content:center;color:#04221a;
-    background:linear-gradient(135deg,#6ff0c0,#45cf9d);
-    box-shadow:0 12px 26px -14px rgba(92,230,180,.9)
-  }
-  .primary:hover{box-shadow:0 16px 32px -12px rgba(92,230,180,.85)}
-  .primary:disabled{opacity:.65;cursor:progress;box-shadow:none}
-  .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
-  .ghost:hover{color:var(--text);border-color:#33496b}
-  .spinner{
-    width:15px;height:15px;border-radius:50%;border:2px solid rgba(4,34,26,.35);
-    border-top-color:#04221a;display:none;animation:spin .8s linear infinite
-  }
-  button:disabled .spinner{display:block}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  /* ---------- result ---------- */
-  .side{display:grid;gap:22px;position:sticky;top:24px}
-  @media(max-width:880px){.side{position:static}}
-  .result{padding:26px;min-height:230px;display:flex;flex-direction:column;gap:18px}
-  .result-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .result-head h2{margin:0;font-size:15px;font-weight:600;color:#c3d2e6}
-  .placeholder{color:var(--muted);font-size:14px;margin:auto 0;text-align:center;line-height:1.6}
-  .placeholder svg{display:block;margin:0 auto 10px;opacity:.5}
-  .prob{display:flex;align-items:baseline;gap:10px}
-  .prob .num{font-size:52px;font-weight:750;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-  .prob .pct{font-size:22px;color:var(--muted);font-weight:600}
-  .bar{height:9px;border-radius:999px;background:#0a1220;border:1px solid var(--line);overflow:hidden;position:relative}
-  .bar i{
-    display:block;height:100%;width:0;border-radius:999px;
-    background:linear-gradient(90deg,var(--accent-2),var(--accent));
-    transition:width .55s cubic-bezier(.22,1,.36,1)
-  }
-  .bar .thr{position:absolute;top:-3px;bottom:-3px;width:2px;background:rgba(255,255,255,.5);left:50%}
-  .verdict{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .badge{
-    display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
-    font-size:13.5px;font-weight:600;border:1px solid transparent
-  }
-  .badge.yes{color:#bdf5df;background:rgba(92,230,180,.12);border-color:rgba(92,230,180,.3)}
-  .badge.no{color:#cdd9ea;background:rgba(143,163,191,.1);border-color:rgba(143,163,191,.28)}
-  .scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-  .note{font-size:12.5px;color:var(--muted);margin:0;padding-top:14px;border-top:1px solid rgba(34,48,74,.7)}
-  /* ---------- metrics ---------- */
-  .metrics{padding:22px 24px}
-  .metrics h3{margin:0 0 14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .metric-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(34,48,74,.55);font-size:14px}
-  .metric-row:last-child{border-bottom:0}
-  .metric-row span:first-child{color:var(--muted)}
-  .metric-row b{font-variant-numeric:tabular-nums;font-weight:600}
-  .metrics .warnline{margin:12px 0 0;font-size:11.5px;color:var(--warn);line-height:1.5}
-  footer{margin-top:34px;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
-  footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s}
-  footer a:hover{border-color:var(--accent)}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-</style>
-</head>
+<title>Отклик — автострахование</title>
+<link rel="preload" as="image" href="./static/alpine.webp">
+<link rel="preload" as="image" href="./static/coupe.webp?v=10">
+<link rel="preload" as="fetch" crossorigin href="./static/controls.json">
+<link rel="stylesheet" href="./static/style.css?v=13">
 <body>
-<div class="wrap">
-
-  <header class="top">
-    <div>
-      <div class="eyebrow">Playground Series · S4E7</div>
-      <h1>Отклик на автострахование</h1>
-      <p class="sub">Заполните профиль клиента — модель CatBoost оценит вероятность положительного отклика на предложение.</p>
-    </div>
-    <div class="status" id="health" data-state="loading">
-      <span class="dot pulse"></span><span>Проверка модели…</span>
-    </div>
-  </header>
-
-  <div class="grid">
-
-    <form id="form" class="card" novalidate>
-      <div class="group">
-        <h2 class="group-title"><span>1</span> Клиент</h2>
-        <div class="fields">
-          <div class="field">
-            <label for="Gender">Пол</label>
-            <div class="control">
-              <select id="Gender" name="Gender" required>
-                <option value="Male">Мужской</option>
-                <option value="Female">Женский</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="Age">Возраст <span class="hint">18–100</span></label>
-            <div class="control">
-              <input id="Age" name="Age" type="number" min="18" max="100" step="1" value="44" required>
-              <span class="suffix">лет</span>
-            </div>
-          </div>
-          <div class="field">
-            <label for="Driving_License">Водительские права</label>
-            <div class="control">
-              <select id="Driving_License" name="Driving_License" required>
-                <option value="1">Есть</option>
-                <option value="0">Нет</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="Region_Code">Код региона <span class="hint">0–52</span></label>
-            <div class="control">
-              <input id="Region_Code" name="Region_Code" type="number" min="0" max="52" step="1" value="28" required>
-            </div>
-          </div>
-          <div class="field">
-            <label for="Previously_Insured">Ранее застрахован</label>
-            <div class="control">
-              <select id="Previously_Insured" name="Previously_Insured" required>
-                <option value="0">Нет</option>
-                <option value="1">Да</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="Vintage">Дней сотрудничества <span class="hint">0–400</span></label>
-            <div class="control">
-              <input id="Vintage" name="Vintage" type="number" min="0" max="400" step="1" value="217" required>
-              <span class="suffix">дн.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="group">
-        <h2 class="group-title"><span>2</span> Автомобиль</h2>
-        <div class="fields">
-          <div class="field">
-            <label for="Vehicle_Age">Возраст автомобиля</label>
-            <div class="control">
-              <select id="Vehicle_Age" name="Vehicle_Age" required>
-                <option value="&lt; 1 Year">Менее года</option>
-                <option value="1-2 Year" selected>1–2 года</option>
-                <option value="&gt; 2 Years">Более 2 лет</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="Vehicle_Damage">Были повреждения</label>
-            <div class="control">
-              <select id="Vehicle_Damage" name="Vehicle_Damage" required>
-                <option value="Yes">Да</option>
-                <option value="No">Нет</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="group">
-        <h2 class="group-title"><span>3</span> Полис</h2>
-        <div class="fields">
-          <div class="field">
-            <label for="Annual_Premium">Годовая премия <span class="hint">усл. ед.</span></label>
-            <div class="control">
-              <input id="Annual_Premium" name="Annual_Premium" type="number" min="0" step="any" value="40454" required>
-            </div>
-          </div>
-          <div class="field">
-            <label for="Policy_Sales_Channel">Канал продаж <span class="hint">1–163</span></label>
-            <div class="control">
-              <input id="Policy_Sales_Channel" name="Policy_Sales_Channel" type="number" min="1" max="163" step="1" value="26" required>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button type="submit" class="primary" id="submitBtn">
-          <span class="spinner" aria-hidden="true"></span>
-          <span class="label">Рассчитать Response</span>
-        </button>
-        <button type="reset" class="ghost">Сбросить</button>
-      </div>
-      <p class="err" id="formErr" role="alert"></p>
-    </form>
-
-    <aside class="side">
-      <section class="card result" id="result" aria-live="polite">
-        <div class="result-head">
-          <h2>Результат прогноза</h2>
-        </div>
-        <div class="placeholder" id="placeholder">
-          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/>
-          </svg>
-          Заполните форму и нажмите<br>«Рассчитать Response»
-        </div>
-        <div id="resultBody" hidden>
-          <div class="prob">
-            <span class="num" id="probNum">—</span>
-            <span class="pct">%</span>
-          </div>
-          <div class="bar" style="margin:16px 0 8px">
-            <i id="probBar"></i>
-            <span class="thr" title="Порог 0.5"></span>
-          </div>
-          <div class="scale"><span>0%</span><span>порог 50%</span><span>100%</span></div>
-          <div class="verdict" style="margin-top:18px">
-            <span class="badge" id="verdict">—</span>
-            <span style="font-size:12px;color:var(--muted)" id="verdictHint"></span>
-          </div>
-          <p class="note" id="resultNote">Вероятность отклика рассчитана моделью. Порог 0.5 — технический, не бизнес-оптимальный.</p>
-        </div>
-      </section>
-
-      <section class="card metrics" id="metrics" hidden>
-        <h3>Текущая модель</h3>
-        <div id="metricRows"></div>
-        <p class="warnline" id="metricWarn" hidden></p>
-      </section>
-    </aside>
+<header>
+ <strong>Отклик</strong>
+ <button id="art" hidden disabled>Портрет покупателя</button>
+ <button id="about" class="info" aria-label="О модели" title="О модели">i</button>
+</header>
+<main>
+ <section id="stage" aria-label="Прогноз модели">
+  <div id="forecast">
+   <output aria-live="polite" id="value">—</output>
+   <div>Вероятность отклика <button id="why" class="info" aria-label="Почему такой прогноз?" title="Почему такой прогноз?" disabled>i</button></div>
+   <small id="change"></small>
   </div>
+  <div id="track">
+   <canvas aria-hidden="true"></canvas>
+   <div id="auto">
+    <img src="./static/coupe.webp?v=10" alt="Серебристое купе">
+    <div id="paint" aria-hidden="true"></div>
+    <div id="cabin" aria-hidden="true"><div class="driver"></div><div class="driver"></div></div>
+    <div class="rim front" aria-hidden="true"></div>
+    <div class="rim rear" aria-hidden="true"></div>
+    <div id="finish"></div>
+    <div id="beam"></div>
+    <div id="tail"></div>
+    <div id="light"></div>
+    <svg viewBox="0 0 1000 330" aria-hidden="true">
+     <g id="chrome" fill="none" stroke="var(--metal)">
+      <path d="M318 238 L715 237 M342 233 L596 233" stroke-width="1.3"/>
+      <path d="M393 120 L605 117 L627 110 L648 46" stroke-width="1"/>
+      <path d="M300 169 L735 167" stroke-width=".65"/>
+      <rect x="588" y="129" width="35" height="10" rx="4"/>
+     </g>
+    </svg>
+    <div class="detail sticker" aria-hidden="true"></div>
+    <div class="detail dent" aria-hidden="true"></div>
+    <div class="detail dust" aria-hidden="true"></div>
+    <div class="detail patina" aria-hidden="true"></div>
+   </div>
+  </div>
+ </section>
+ <form id="profile">
+   <div class="tools">
+    <button type="reset" title="Сбросить" aria-label="Сбросить">↺</button>
+    <div id="tabs" role="tablist" aria-label="Параметры"></div>
+    <button id="guide" type="button" aria-label="Справка по полям" title="О полях">?</button>
+   </div>
+   <div id="fields"></div>
+ </form>
+</main>
+<dialog id="studio" aria-labelledby="posterTitle">
+ <button id="exitStudio" aria-label="Закрыть">×</button>
+ <h2 id="posterTitle">Портрет покупателя</h2>
+ <p class="description">Портрет вымышленного водителя. Возраст и пол берём из анкеты, цвет и детали салона — у купе.</p>
 
-  <footer>
-    <a href="/docs">Документация API</a>
-    <a href="/api/model">Метрики модели</a>
-    <span>Response = 1 — интерес к предложению, не решение о выдаче страховки.</span>
-  </footer>
-</div>
-
-<script>
-(function () {
-  const $ = (s) => document.querySelector(s);
-  const form = $('#form');
-  const health = $('#health');
-  const result = $('#result');
-  const placeholder = $('#placeholder');
-  const resultBody = $('#resultBody');
-  const probNum = $('#probNum');
-  const probBar = $('#probBar');
-  const verdict = $('#verdict');
-  const verdictHint = $('#verdictHint');
-  const resultNote = $('#resultNote');
-  const formErr = $('#formErr');
-  const submitBtn = $('#submitBtn');
-  const NUMERIC = ['Age','Driving_License','Region_Code','Previously_Insured','Annual_Premium','Policy_Sales_Channel','Vintage'];
-  const LABELS = {
-    Gender:'Пол', Age:'Возраст', Driving_License:'Водительские права', Region_Code:'Код региона',
-    Previously_Insured:'Ранее застрахован', Vehicle_Age:'Возраст автомобиля',
-    Vehicle_Damage:'Были повреждения', Annual_Premium:'Годовая премия',
-    Policy_Sales_Channel:'Канал продаж', Vintage:'Дней сотрудничества'
-  };
-
-  function setHealth(state, text) {
-    health.dataset.state = state;
-    const dot = health.querySelector('.dot');
-    dot.classList.toggle('pulse', state === 'loading');
-    health.querySelector('span:last-child').textContent = text;
-  }
-
-  fetch('/api/health', {cache:'no-store'})
-    .then(r => r.json())
-    .then(p => {
-      if (p.status === 'ready') setHealth('ready', 'Модель загружена · готова к прогнозу');
-      else setHealth('error', 'Модель не обучена');
-    })
-    .catch(() => setHealth('error', 'API недоступен'));
-
-  fetch('/api/model', {cache:'no-store'})
-    .then(r => r.json())
-    .then(m => {
-      if (!m || m.status === 'model_missing') return;
-      const fmt = (v) => typeof v === 'number' ? (Math.abs(v) < 1 ? v.toFixed(4) : v.toLocaleString('ru-RU')) : String(v);
-      const rows = [
-        ['ROC AUC', m.validation_roc_auc],
-        ['Average precision', m.validation_average_precision],
-        ['Log loss', m.validation_log_loss],
-        ['Holdout, строк', m.holdout_rows ?? m.validation_rows],
-        ['Версия', m.model_version]
-      ].filter(([, v]) => v !== undefined && v !== null);
-      if (!rows.length) return;
-      $('#metricRows').innerHTML = rows.map(([k, v]) => {
-        const val = typeof v === 'number' ? (Math.abs(v) < 1 ? v.toFixed(4) : v.toLocaleString('ru-RU')) : String(v);
-        return `<div class="metric-row"><span>${k}</span><b>${val}</b></div>`;
-      }).join('');
-      const w = $('#metricWarn');
-      if (m.model_provenance === 'synthetic-demo') {
-        w.hidden = false;
-        w.textContent = 'Демо-модель на синтетических данных — не качество на Kaggle.';
-      } else if (m.provenance_note) {
-        w.hidden = false;
-        w.textContent = m.provenance_note;
-      }
-      $('#metrics').hidden = false;
-    })
-    .catch(() => {});
-
-  // ---- validation ----
-  function fieldOf(el) { return el.closest('.field'); }
-  function showError(el, msg) {
-    const f = fieldOf(el); if (!f) return;
-    f.classList.toggle('invalid', !!msg);
-    let e = f.querySelector('.err');
-    if (!e) { e = document.createElement('div'); e.className = 'err'; f.appendChild(e); }
-    e.textContent = msg || '';
-  }
-  function validate() {
-    let firstBad = null;
-    for (const el of form.elements) {
-      if (!el.name) continue;
-      let msg = '';
-      if (!el.checkValidity()) {
-        if (el.validity.valueMissing) msg = 'Заполните поле';
-        else if (el.validity.rangeUnderflow) msg = `Минимум ${el.min}`;
-        else if (el.validity.rangeOverflow) msg = `Максимум ${el.max}`;
-        else if (el.validity.badInput) msg = 'Введите число';
-        else msg = 'Некорректное значение';
-      }
-      showError(el, msg);
-      if (msg && !firstBad) firstBad = el;
-    }
-    return firstBad;
-  }
-  form.addEventListener('input', e => {
-    if (e.target.name) showError(e.target, '');
-    formErr.textContent = '';
-  });
-  form.addEventListener('change', e => {
-    if (e.target.name) showError(e.target, '');
-  });
-
-  function resetResult() {
-    placeholder.hidden = false;
-    resultBody.hidden = true;
-    probBar.style.width = '0';
-    result.classList.remove('has-result');
-  }
-
-  form.addEventListener('reset', () => {
-    setTimeout(() => {
-      for (const el of form.elements) if (el.name) showError(el, '');
-      formErr.textContent = '';
-      resetResult();
-    }, 0);
-  });
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    formErr.textContent = '';
-    const bad = validate();
-    if (bad) { bad.focus(); return; }
-
-    const data = Object.fromEntries(new FormData(form));
-    for (const k of NUMERIC) data[k] = Number(data[k]);
-
-    submitBtn.disabled = true;
-    submitBtn.querySelector('.label').textContent = 'Считаем…';
-    try {
-      const res = await fetch('/api/predict', {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body: JSON.stringify(data)
-      });
-      const p = await res.json();
-      if (!res.ok) {
-        let msg = 'Ошибка запроса';
-        if (typeof p.detail === 'string') msg = p.detail;
-        else if (Array.isArray(p.detail)) {
-          msg = p.detail.map(d => {
-            const f = (d.loc || []).filter(x => x !== 'body').pop();
-            return (LABELS[f] || f || 'поле') + ': ' + d.msg;
-          }).join('; ');
-        }
-        throw new Error(msg);
-      }
-      const pct = Math.max(0, Math.min(100, p.probability * 100));
-      placeholder.hidden = true;
-      resultBody.hidden = false;
-      probNum.textContent = pct.toFixed(2);
-      probBar.style.width = pct + '%';
-      if (p.Response === 1) {
-        verdict.className = 'badge yes';
-        verdict.textContent = '● Вероятен отклик';
-        verdictHint.textContent = 'Response = 1';
-      } else {
-        verdict.className = 'badge no';
-        verdict.textContent = '○ Отклик маловероятен';
-        verdictHint.textContent = 'Response = 0';
-      }
-      resultNote.textContent = `Порог ${p.threshold ?? 0.5}. Вероятность отклика рассчитана моделью; порог технический.`;
-    } catch (err) {
-      formErr.textContent = 'Ошибка: ' + (err.message || 'не удалось получить прогноз');
-      resetResult();
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.querySelector('.label').textContent = 'Рассчитать Response';
-    }
-  });
-})();
-</script>
-</body>
-</html>
+ <div id="scenes" role="group" aria-label="Место съёмки">
+  <button data-scene="alpine" aria-pressed="true">Горы</button>
+  <button data-scene="city" aria-pressed="false">Ночной город</button>
+  <button data-scene="coast" aria-pressed="false">Побережье</button>
+ </div>
+ <canvas id="print" width="1024" height="1024" hidden></canvas>
+ <p id="progress" role="status"></p>
+ <div class="actions"><button id="generate">Создать</button><a hidden id="save" download="otklik-portrait.png">Скачать PNG</a></div>
+</dialog>
+<dialog id="help">
+ <button class="exit" type="button" aria-label="Закрыть">×</button>
+ <h2>Поля анкеты</h2>
+ <p>Регион и канал продаж — анонимные коды из выборки. В списках можно искать по цифрам.</p>
+ <p>Годовая премия указана в единицах набора данных. Шкала логарифмическая, точную сумму можно набрать вручную.</p>
+ <p>Отделка купе меняется для иллюстрации. По премии нельзя узнать стоимость автомобиля или доход водителя.</p>
+ <aside id="observed"></aside>
+</dialog>
+<dialog id="info">
+ <button id="close" aria-label="Закрыть">×</button>
+ <h2>Что значит процент?</h2>
+ <p>Это вероятность того, что клиент заинтересуется предложением автострахования. По ней нельзя судить об одобрении полиса.</p>
+ <p>Измени возраст, страховку или другие поля. Модель пересчитает прогноз по всем десяти ответам. При первом открытии заполнен пример.</p>
+ <button id="motion" aria-pressed="true"></button>
+ <p id="quality"></p>
+ <a href="./api/model" target="_blank">Метрики ↗</a> · <a href="./docs" target="_blank">API ↗</a>
+</dialog>
+<dialog id="reasons"><button id="dismiss" aria-label="Закрыть">×</button><h2>Что повлияло</h2><div id="factors"></div></dialog><script src="./static/app.js?v=13"></script>
+<script src="./static/studio.js?v=13"></script>
+</body></html>
